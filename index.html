@@ -575,8 +575,7 @@ async function loadDeletedRecords() {
       };
       return record;
     });
-    // 正确等待清理完成
-    await cleanExpiredDeleted();
+    // 不再自动清理过期记录，让用户在页面上看到并手动永久删除
   } catch(e) {
     console.error('加载最近删除失败:', e);
     deletedRecords = [];
@@ -606,7 +605,25 @@ async function cleanExpiredDeleted() {
     return (now - r.deletedAt) < sevenDays;
   });
 }
-function getRemainingDays(rec) { const now = serverNow(); const sevenDays = 7*24*60*60*1000; if (!rec.deletedAt || isNaN(rec.deletedAt) || rec.deletedAt <= 0) return 7; return Math.max(0, Math.ceil((sevenDays - (now - rec.deletedAt)) / (24*60*60*1000))); }
+function getRemainingDays(rec) {
+  const now = serverNow();
+  const sevenDays = 7*24*60*60*1000;
+  
+  if (!rec.deletedAt || isNaN(rec.deletedAt) || rec.deletedAt <= 0) {
+    return 7; // 默认保留7天
+  }
+  
+  // 处理时间戳：如果是秒级时间戳（小于 10^12），转换为毫秒
+  let deletedAt = rec.deletedAt;
+  if (deletedAt < 1e12) {
+    deletedAt = deletedAt * 1000;
+  }
+  
+  const elapsed = now - deletedAt;
+  const remaining = sevenDays - elapsed;
+  
+  return Math.max(0, Math.ceil(remaining / (24*60*60*1000)));
+}
 function isExpired(rec) { return getRemainingDays(rec) <= 0; }
 
 async function moveToDeleted(id) {
@@ -634,7 +651,7 @@ async function moveToDeleted(id) {
       responsible: r.responsible || '',
       rectification: r.rectification || '',
       remark: r.remark || '',
-      deleted_at: new Date().toISOString()
+      deleted_at: new Date(serverNow()).toISOString()
     }]).select();
 
     // 2. 检查插入是否成功，失败则中止，不删除原记录
