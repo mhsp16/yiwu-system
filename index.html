@@ -1162,27 +1162,52 @@ async function deleteRecordFromDB(clientId, fallbackId) {
 
 async function saveConfigToDB() {
   try {
-    // 先尝试 upsert
-    const { data, error } = await sbClient
+    // 策略1：带 onConflict 的 upsert（需要 id 列有主键/唯一约束）
+    let { data, error } = await sbClient
       .from('config')
-      .upsert({ id: 1, data: config })
+      .upsert({ id: 1, data: config }, { onConflict: 'id' })
       .select();
     
     if (error) {
-      console.error('Save config error:', error);
-      // 如果是 RLS 或权限问题，给出明确提示
-      if (error.code === '42501' || error.message.includes('policy')) {
-        toast('配置保存失败：数据库权限不足，请检查 config 表的 RLS 策略', 'error');
+      console.warn('saveConfigToDB upsert with onConflict failed:', error.message);
+      // 策略2：onConflict 失败（可能 id 没有唯一约束），改用手动 check-then-insert/update
+      const { data: existing } = await sbClient
+        .from('config')
+        .select('id')
+        .eq('id', 1)
+        .maybeSingle();
+      
+      if (existing) {
+        // 已存在 → update
+        const { data: updData, error: updErr } = await sbClient
+          .from('config')
+          .update({ data: config })
+          .eq('id', 1)
+          .select();
+        if (updErr) {
+          console.error('saveConfigToDB update failed:', updErr);
+          toast('配置保存失败：' + updErr.message, 'error');
+          return false;
+        }
+        data = updData;
       } else {
-        toast('配置保存失败：' + error.message, 'error');
+        // 不存在 → insert
+        const { data: insData, error: insErr } = await sbClient
+          .from('config')
+          .insert({ id: 1, data: config })
+          .select();
+        if (insErr) {
+          console.error('saveConfigToDB insert failed:', insErr);
+          toast('配置保存失败：' + insErr.message, 'error');
+          return false;
+        }
+        data = insData;
       }
-      return false;
     }
     
-    // 检查是否真的写入成功（data 为空可能被 RLS 静默拦截）
+    // 最终验证：确认数据真的写进去了
     if (!data || data.length === 0) {
-      console.warn('Save config returned empty data, possible RLS block');
-      // 尝试检查数据是否真的存在
+      console.warn('saveConfigToDB: write returned empty, verifying...');
       const { data: checkData } = await sbClient
         .from('config')
         .select('id')
@@ -1190,7 +1215,7 @@ async function saveConfigToDB() {
         .maybeSingle();
       
       if (!checkData) {
-        toast('配置保存失败：写入被数据库策略拦截，请检查 config 表的 RLS 策略是否允许插入/更新', 'error');
+        toast('配置保存失败：写入被数据库策略拦截，请检查 config 表的 RLS 策略', 'error');
         return false;
       }
     }
