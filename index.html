@@ -1162,15 +1162,44 @@ async function deleteRecordFromDB(clientId, fallbackId) {
 
 async function saveConfigToDB() {
   try {
-    const { error } = await sbClient
+    // 先尝试 upsert
+    const { data, error } = await sbClient
       .from('config')
-      .upsert({ id: 1, data: config });
+      .upsert({ id: 1, data: config })
+      .select();
     
-    if (error) throw error;
+    if (error) {
+      console.error('Save config error:', error);
+      // 如果是 RLS 或权限问题，给出明确提示
+      if (error.code === '42501' || error.message.includes('policy')) {
+        toast('配置保存失败：数据库权限不足，请检查 config 表的 RLS 策略', 'error');
+      } else {
+        toast('配置保存失败：' + error.message, 'error');
+      }
+      return false;
+    }
+    
+    // 检查是否真的写入成功（data 为空可能被 RLS 静默拦截）
+    if (!data || data.length === 0) {
+      console.warn('Save config returned empty data, possible RLS block');
+      // 尝试检查数据是否真的存在
+      const { data: checkData } = await sbClient
+        .from('config')
+        .select('id')
+        .eq('id', 1)
+        .maybeSingle();
+      
+      if (!checkData) {
+        toast('配置保存失败：写入被数据库策略拦截，请检查 config 表的 RLS 策略是否允许插入/更新', 'error');
+        return false;
+      }
+    }
+    
     return true;
   } catch (err) {
     console.error('Save config error:', err);
-    throw err;
+    toast('配置保存失败：' + err.message, 'error');
+    return false;
   }
 }
 
@@ -2645,9 +2674,16 @@ function clearBatch() {
   });
 }
 
+let isSubmittingBatch = false;
 async function submitBatch() {
+  if (isSubmittingBatch) { toast('正在提交中，请勿重复点击', 'info'); return; }
   if (batchRows.length === 0) { toast('请先添加数据', 'error'); return; }
   
+  isSubmittingBatch = true;
+  const submitBtn = document.querySelector('button[onclick="submitBatch()"]');
+  if (submitBtn) { submitBtn.disabled = true; submitBtn.style.opacity = '0.6'; submitBtn.style.cursor = 'not-allowed'; }
+  
+  try {
   const invalid = [];
   batchRows.forEach((row, idx) => {
     if (row._status === 'success') return;
@@ -2659,6 +2695,8 @@ async function submitBatch() {
   });
   if (invalid.length > 0) {
     toast('请填写必填项：\n' + invalid.slice(0, 5).join('\n') + (invalid.length > 5 ? '\n...' : ''), 'error');
+    isSubmittingBatch = false;
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.style.opacity = ''; submitBtn.style.cursor = ''; }
     return;
   }
 
@@ -2776,6 +2814,11 @@ async function submitBatch() {
     progress.style.display = 'none';
     progressBar.style.width = '0%';
   }, 3000);
+  
+  } finally {
+    isSubmittingBatch = false;
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.style.opacity = ''; submitBtn.style.cursor = ''; }
+  }
 }
 
 function showBatchResultModal(successItems, failedItems) {
