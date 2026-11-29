@@ -124,6 +124,54 @@ tr:hover{background:#f8fafc}
 .confirm-box .confirm-hint{font-size:12px;color:#94a3b8;margin-bottom:12px}
 
 
+/* ============ 录入体验优化组件样式 ============ */
+.combo{position:relative;display:flex;align-items:center;background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);transition:border-color .15s,box-shadow .15s}
+.combo:hover{border-color:#94a3b8}
+.combo.is-open{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.combo-input{flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:14px;padding:8px 4px 8px 12px;font-family:inherit;cursor:pointer;color:var(--text)}
+.combo-input::placeholder{color:#94a3b8}
+.combo.size-sm .combo-input{font-size:12px;padding:3px 2px 3px 8px}
+.combo-btns{display:flex;align-items:center;gap:2px;padding-right:6px;flex-shrink:0}
+.combo-clear,.combo-arrow{border:none;background:transparent;cursor:pointer;color:var(--text2);font-size:11px;line-height:1;padding:4px;border-radius:4px;display:flex;align-items:center}
+.combo-clear{font-size:13px}
+.combo-clear:hover,.combo-arrow:hover{background:#f1f5f9;color:var(--text)}
+.combo-clear[hidden]{display:none}
+.combo-panel{position:fixed;z-index:400;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 12px 32px rgba(15,23,42,.18);display:none;flex-direction:column;overflow:hidden;max-height:320px}
+.combo-panel.show{display:flex}
+.combo-panel-hd{padding:6px 12px;font-size:11px;color:var(--text2);background:#f8fafc;border-bottom:1px solid var(--border);flex-shrink:0}
+.combo-list{overflow-y:auto;padding:4px 0;-webkit-overflow-scrolling:touch}
+.combo-sec{padding:6px 12px 2px;font-size:11px;font-weight:600;color:#94a3b8;letter-spacing:.3px;user-select:none}
+.combo-opt{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;font-size:13px;cursor:pointer;user-select:none}
+.combo-opt:hover,.combo-opt.is-hl{background:#eff6ff}
+.combo-opt.is-sel{color:var(--primary);font-weight:600;background:#f0f7ff}
+.combo-opt-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.combo-opt-label mark{background:#fde68a;color:inherit;border-radius:2px;padding:0 1px}
+.combo-opt-meta{flex-shrink:0;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2)}
+.combo-opt-py{color:#b6c2d1;font-size:10px}
+.combo-opt-count{background:#f1f5f9;border-radius:8px;padding:1px 6px;font-size:11px;color:var(--text2)}
+.combo-opt.is-sel .combo-opt-count{background:#dbeafe;color:#1d4ed8}
+.combo-create{display:flex;align-items:center;gap:6px;padding:8px 12px;font-size:13px;color:var(--primary);cursor:pointer;font-weight:500;border-top:1px dashed var(--border);margin-top:2px}
+.combo-create:hover,.combo-create.is-hl{background:#eff6ff}
+.combo-empty{padding:16px 12px;text-align:center;font-size:12px;color:#94a3b8}
+.combo-icon{flex-shrink:0;font-size:12px;width:16px;text-align:center}
+/* 分段选择器（替代少量选项的下拉） */
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg-btn{padding:6px 14px;border:1px solid var(--border);border-radius:18px;background:#fff;font-size:13px;cursor:pointer;color:var(--text2);transition:all .15s;font-family:inherit;line-height:1.4}
+.seg-btn:hover{border-color:#94a3b8;color:var(--text)}
+.seg-btn.active{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
+.seg-btn.active.lv-low{background:var(--success);border-color:var(--success)}
+.seg-btn.active.lv-mid{background:var(--warning);border-color:var(--warning)}
+.seg-btn.active.lv-high{background:#ea580c;border-color:#ea580c}
+.seg-btn.active.lv-critical{background:var(--danger);border-color:var(--danger)}
+/* 录入进度与快捷键提示 */
+.entry-progress{font-size:12px;color:var(--text2);margin-left:8px}
+.entry-progress.ok{color:var(--success);font-weight:600}
+.kbd-tip{font-size:11px;color:#94a3b8;margin-top:6px}
+.kbd-tip kbd{background:#f1f5f9;border:1px solid var(--border);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:10px;font-family:inherit}
+.chk-inline{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);cursor:pointer;user-select:none;padding:6px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff}
+.chk-inline:hover{background:#f8fafc}
+@media(max-width:768px){.combo-panel{max-height:240px}.combo-input{font-size:16px}}
+
 ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px}
 @media(max-width:768px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.menu-toggle{display:block}.charts-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}.dashboard-stats{grid-template-columns:repeat(2,1fr);gap:8px}.form-grid{grid-template-columns:1fr}.chart-container{height:250px}
 .dashboard-stats .stat-card{padding:10px;gap:8px}
@@ -155,6 +203,29 @@ tr.today-row td:first-child{font-weight:600}
 #batchTable th:first-child,#batchTable td:first-child{position:sticky;left:0;z-index:2;background:#fff;box-shadow:3px 0 6px rgba(0,0,0,.08);min-width:60px;text-align:center}
 #batchTable thead th:first-child{background:#f8fafc;z-index:3}
 #batchTable tr:hover td:first-child{background:#f8fafc}
+/* 批量录入：默认收起“发现人”之后的扩展字段，一键展开 */
+#batchTable th.col-more,#batchTable td.col-more{display:none}
+#batchTable.show-more th.col-more,#batchTable.show-more td.col-more{display:table-cell}
+/* 紧凑模式：所有单元格极窄 */
+#batchTable{table-layout:fixed;font-size:11px}
+#batchTable th,#batchTable td{padding:4px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#batchTable th:first-child,#batchTable td:first-child{width:52px;min-width:52px}
+#batchTable th:nth-child(2),#batchTable td:nth-child(2){width:28px;min-width:28px;text-align:center}
+#batchTable th:nth-child(3),#batchTable td:nth-child(3){width:110px}
+#batchTable th:nth-child(4),#batchTable td:nth-child(4){width:72px}
+#batchTable th:nth-child(5),#batchTable td:nth-child(5){width:90px}
+#batchTable th:nth-child(6),#batchTable td:nth-child(6){width:64px}
+#batchTable th:nth-child(7),#batchTable td:nth-child(7){width:110px}
+#batchTable th:nth-child(8),#batchTable td:nth-child(8){width:72px}
+#batchTable th:nth-child(9),#batchTable td:nth-child(9){width:78px}
+#batchTable input.form-input,#batchTable select.form-select{width:100%;min-width:0;padding:3px 4px;font-size:11px;border:1px solid var(--border);border-radius:4px}
+#batchTable input[type=date]{width:100%}
+#batchTable .bcombo{width:100%}
+#batchTable .bcombo .combo-input{font-size:11px;padding:3px 4px;width:100%}
+#batchTable .bcombo .combo-btns{padding-right:2px}
+#batchTable .bcombo .combo-arrow{font-size:10px;padding:2px}
+.batch-more-toggle{font-size:11px;color:var(--primary);background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:2px 10px;cursor:pointer;font-weight:500}
+.batch-more-toggle:hover{background:#dbeafe}
 </style>
 </head>
 <body>
@@ -212,26 +283,26 @@ tr.today-row td:first-child{font-weight:600}
 
 <!-- Entry -->
 <div class="page" id="page-entry">
-<div class="card"><div class="card-header"><span class="card-title">📝 异物发现登记</span><span class="card-subtitle">填写以下信息快速录入</span></div>
+<div class="card"><div class="card-header"><span class="card-title">📝 异物发现登记<span class="entry-progress" id="entryProgress"></span></span><span class="card-subtitle">下拉框支持输入名称或拼音首字母（如 whz=威化纸）快速搜索</span></div>
 <form id="entryForm" onsubmit="return saveRecord(event)"><input type="hidden" id="editId" value="">
 <div class="form-grid">
-<div class="form-group"><label class="form-label">产品名称 <span class="required">*</span></label><select class="form-select" name="productName" required><option value="">请选择</option></select></div>
+<div class="form-group"><label class="form-label">产品名称 <span class="required">*</span></label><div id="c_productName"></div></div>
 <div class="form-group"><label class="form-label">生产批次/批号</label><input class="form-input" name="batchNo" placeholder="如：2026060201"></div>
-<div class="form-group"><label class="form-label">生产车间 <span class="required">*</span></label><select class="form-select" name="workshop" required><option value="">请选择</option></select></div>
-<div class="form-group"><label class="form-label">生产工序</label><select class="form-select" name="process"><option value="">请选择</option></select></div>
-<div class="form-group"><label class="form-label">发现时间 <span class="required">*</span></label><input class="form-input" name="discoverTime" type="date" required></div>
-<div class="form-group"><label class="form-label">异物类型 <span class="required">*</span></label><select class="form-select" name="foreignType" required><option value="">请选择</option></select></div>
-<div class="form-group"><label class="form-label">发现人 <span class="required">*</span></label><select class="form-select" name="discoverer" required><option value="">请选择</option></select></div>
-<div class="form-group"><label class="form-label">风险等级</label><select class="form-select" name="riskLevel"><option value="未评估">未评估</option><option value="低风险">低风险</option><option value="中风险">中风险</option><option value="高风险">高风险</option><option value="重大风险">重大风险</option></select></div>
+<div class="form-group"><label class="form-label">生产车间 <span class="required">*</span></label><div id="c_workshop"></div></div>
+<div class="form-group"><label class="form-label">生产工序</label><div id="c_process"></div></div>
+<div class="form-group"><label class="form-label">发现时间 <span class="required">*</span></label><div style="display:flex;gap:6px;align-items:center"><input class="form-input" name="discoverTime" type="date" required style="flex:1"><button type="button" class="btn btn-outline btn-sm" onclick="setDiscoverTime(0)">今天</button><button type="button" class="btn btn-outline btn-sm" onclick="setDiscoverTime(-1)">昨天</button></div></div>
+<div class="form-group"><label class="form-label">异物类型 <span class="required">*</span></label><div id="c_foreignType"></div></div>
+<div class="form-group"><label class="form-label">发现人 <span class="required">*</span></label><div id="c_discoverer"></div></div>
+<div class="form-group"><label class="form-label">风险等级</label><div class="seg" id="seg_riskLevel"></div></div>
 <div class="form-group full"><label class="form-label">异物详细描述</label><textarea class="form-textarea" name="description" placeholder="描述异物的外观、大小、位置等"></textarea></div>
 <div class="form-group full"><label class="form-label">异物来源分析</label><textarea class="form-textarea" name="sourceAnalysis" placeholder="分析异物可能的来源"></textarea></div>
 <div class="form-group full"><label class="form-label">处理措施</label><textarea class="form-textarea" name="handleMeasure" placeholder="已采取的处理措施"></textarea></div>
-<div class="form-group"><label class="form-label">处理结果</label><select class="form-select" name="handleResult"><option value="待处理">待处理</option><option value="已处理">已处理</option><option value="已关闭">已关闭</option></select></div>
+<div class="form-group"><label class="form-label">处理结果</label><div class="seg" id="seg_handleResult"></div></div>
 <div class="form-group"><label class="form-label">责任人</label><input class="form-input" name="responsible" placeholder="整改责任人"></div>
 <div class="form-group full"><label class="form-label">整改完成情况</label><textarea class="form-textarea" name="rectification" placeholder="整改完成情况及验证结果"></textarea></div>
 <div class="form-group full"><label class="form-label">备注</label><input class="form-input" name="remark" placeholder="其他需要说明的事项"></div>
 </div>
-<div style="margin-top:20px;display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn btn-outline" onclick="resetForm()">重置</button><button type="submit" class="btn btn-primary" id="submitBtn">💾 保存记录</button></div>
+<div style="margin-top:20px;display:flex;gap:8px;align-items:center"><span class="kbd-tip">💡 <kbd>Enter</kbd> 打开选项 · 输入即搜索 · <kbd>↑</kbd><kbd>↓</kbd> 选择 · <kbd>Esc</kbd> 关闭</span><span style="flex:1"></span><button type="button" class="btn btn-outline" onclick="resetForm()">重置</button><button type="submit" class="btn btn-primary" id="submitBtn">💾 保存记录</button><button type="button" class="btn btn-success" id="saveContinueBtn" onclick="saveAndContinue()">⚡ 保存并继续录入</button></div>
 </form></div></div>
 
 <!-- Records -->
@@ -243,8 +314,8 @@ tr.today-row td:first-child{font-weight:600}
 <div style="display:flex;gap:8px;align-items:end"><div style="display:flex;flex-direction:column;gap:4px;flex:1"><label style="font-size:12px;font-weight:600;color:var(--text2)">📅 开始日期</label><input class="form-input" id="filterDateFrom" type="date" onchange="renderRecords()" style="padding:8px 10px;font-size:13px;width:100%"></div><span style="padding-bottom:8px;color:var(--text2)">至</span><div style="display:flex;flex-direction:column;gap:4px;flex:1"><label style="font-size:12px;font-weight:600;color:var(--text2)">📅 结束日期</label><input class="form-input" id="filterDateTo" type="date" onchange="renderRecords()" style="padding:8px 10px;font-size:13px;width:100%"></div></div>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px">
-<select class="form-select" id="filterType" onchange="renderRecords()" style="padding:7px 10px;font-size:13px"><option value="">全部类型</option></select>
-<select class="form-select" id="filterWorkshop" onchange="renderRecords()" style="padding:7px 10px;font-size:13px"><option value="">全部车间</option></select>
+<div id="c_filterType"></div>
+<div id="c_filterWorkshop"></div>
 <select class="form-select" id="filterRisk" onchange="renderRecords()" style="padding:7px 10px;font-size:13px"><option value="">全部风险</option><option value="低风险">低风险</option><option value="中风险">中风险</option><option value="高风险">高风险</option><option value="重大风险">重大风险</option></select>
 <select class="form-select" id="filterStatus" onchange="renderRecords()" style="padding:7px 10px;font-size:13px"><option value="">全部状态</option><option value="待处理">待处理</option><option value="已处理">已处理</option><option value="已关闭">已关闭</option></select>
 </div>
@@ -280,17 +351,19 @@ tr.today-row td:first-child{font-weight:600}
 </div>
 <div style="margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
 <button class="btn btn-primary" onclick="addBatchRow()">＋ 添加一行</button>
+<label class="chk-inline" title="开启后，新增行自动复制上一行的车间/发现人/类型等选项"><input type="checkbox" id="batchPrefill" onchange="onBatchPrefillToggle()"> 新行沿用上一行</label>
 <button class="btn btn-success" onclick="submitBatch()">✅ 批量提交</button>
 <button class="btn btn-warning" id="clearFailedBtn" onclick="clearFailedRows()" style="display:none">🗑️ 清除失败记录</button>
 <button class="btn btn-outline" onclick="clearBatch()">🗑️ 清空列表</button>
+<button type="button" class="batch-more-toggle" id="batchMoreToggle" onclick="toggleBatchMore()">▶ 展开更多字段</button>
 <span id="batchCount" style="font-size:13px;color:var(--text2);margin-left:8px">共 0 条待提交</span>
 </div>
 <div id="batchResultSummary" style="display:none;margin-bottom:12px;padding:12px 16px;border-radius:8px;font-size:13px"></div>
 <div class="table-wrapper">
 <table id="batchTable">
 <thead><tr>
-<th style="width:60px">操作</th>
-<th style="width:36px">#</th>
+<th>操作</th>
+<th>#</th>
 <th>产品名称 *</th>
 <th>批号</th>
 <th>车间 *</th>
@@ -298,14 +371,14 @@ tr.today-row td:first-child{font-weight:600}
 <th>发现时间 *</th>
 <th>异物类型 *</th>
 <th>发现人 *</th>
-<th>风险等级</th>
-<th>描述</th>
-<th>来源分析</th>
-<th>处理措施</th>
-<th>处理结果</th>
-<th>责任人</th>
-<th>整改情况</th>
-<th>备注</th>
+<th class="col-more">风险等级</th>
+<th class="col-more">描述</th>
+<th class="col-more">来源分析</th>
+<th class="col-more">处理措施</th>
+<th class="col-more">处理结果</th>
+<th class="col-more">责任人</th>
+<th class="col-more">整改情况</th>
+<th class="col-more">备注</th>
 </tr></thead>
 <tbody id="batchBody"></tbody>
 </table>
@@ -496,6 +569,244 @@ let config = {
   products: ['威化纸', '玉米酥', '拉丝油条', '红枣双色糕', '凤梨果酱', '凤梨酥'],
   processes: ['包纸', '刮模', '打包', '搅拌', '成型', '烘烤', '冷却']
 };
+
+/* ==================================================================
+   录入体验优化引擎：可搜索下拉(combo) + 分段选择器(seg)
+   设计参考 Notion / Linear / GitHub combobox：输入即搜、拼音首字母、
+   常用置顶、最近使用、行内新建选项、键盘导航、自动跳格。
+   ================================================================== */
+// 拼音首字母（基于 Intl 中文排序边界表，无需外部词典）
+const _PY_COLLATOR = (function(){ try { return new Intl.Collator('zh-CN',{sensitivity:'variant'}); } catch(e){ return null; } })();
+const _PY_BOUNDS = [['A','阿'],['B','芭'],['C','擦'],['D','搭'],['E','蛾'],['F','发'],['G','噶'],['H','哈'],['J','击'],['K','喀'],['L','垃'],['M','妈'],['N','拿'],['O','哦'],['P','啪'],['Q','七'],['R','然'],['S','撒'],['T','塌'],['W','挖'],['X','昔'],['Y','压'],['Z','匝']];
+function _pyInitial(ch){
+  if(/[a-zA-Z0-9]/.test(ch)) return ch.toUpperCase();
+  if(!/[\u4e00-\u9fa5]/.test(ch)) return '';
+  if(!_PY_COLLATOR) return '';
+  let L='A';
+  for(let i=0;i<_PY_BOUNDS.length;i++){ if(_PY_COLLATOR.compare(ch,_PY_BOUNDS[i][1])>=0) L=_PY_BOUNDS[i][0]; else break; }
+  return L;
+}
+const _pyCache = {};
+function pyInitials(str){
+  const s=String(str==null?'':str);
+  if(_pyCache[s]!==undefined) return _pyCache[s];
+  let r=''; for(const ch of s){ r+=_pyInitial(ch); }
+  _pyCache[s]=r; return r;
+}
+// 使用频次 / 最近使用记录（按逻辑 key 区分，存 localStorage）
+const FREQ_PREFIX='fy_freq_', RECENT_PREFIX='fy_recent_';
+function _lsGet(k){ try{ return JSON.parse(localStorage.getItem(k))||{}; }catch(e){ return {}; } }
+function _lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function comboBump(key,val){
+  if(!val) return;
+  const fm=_lsGet(FREQ_PREFIX+key); fm[val]=(fm[val]||0)+1; _lsSet(FREQ_PREFIX+key,fm);
+  let rl=_lsGet(RECENT_PREFIX+key); rl = Array.isArray(rl)?rl:[];
+  rl=[val].concat(rl.filter(x=>x!==val)).slice(0,8); _lsSet(RECENT_PREFIX+key,rl);
+}
+function comboFreq(key){ return _lsGet(FREQ_PREFIX+key); }
+function comboRecent(key){ const r=_lsGet(RECENT_PREFIX+key); return Array.isArray(r)?r:[]; }
+
+const __combos = {};          // 按 id 注册，供外部读取/刷新
+let __openCombo = null;        // 当前展开的下拉
+function comboCloseAll(){ if(__openCombo){ __openCombo._close(); } }
+
+// 创建可搜索下拉。host 可为元素或选择器；opts 见注释。
+function createCombo(host, opts){
+  const hostEl = (typeof host==='string') ? document.querySelector(host) : host;
+  if(!hostEl) return null;
+  opts = opts||{};
+  const key = opts.key || opts.name || hostEl.id || 'combo';
+  let options = (opts.options||[]).slice();
+  let value = opts.value||'';
+
+  hostEl.classList.add('combo');
+  hostEl.innerHTML =
+    '<input type="text" class="combo-input" autocomplete="off" spellcheck="false" placeholder="'+esc(opts.placeholder||'请选择')+'">' +
+    '<div class="combo-btns">' +
+      '<button type="button" class="combo-clear" hidden title="清空">×</button>' +
+      '<button type="button" class="combo-arrow" tabindex="-1">▾</button>' +
+    '</div>' +
+    (opts.name ? '<input type="hidden" name="'+esc(opts.name)+'"'+(opts.id?' id="'+esc(opts.id)+'"':'')+'>' : (opts.id?'<input type="hidden" id="'+esc(opts.id)+'">':''));
+  const input = hostEl.querySelector('.combo-input');
+  const clearBtn = hostEl.querySelector('.combo-clear');
+  const arrowBtn = hostEl.querySelector('.combo-arrow');
+  const hidden = hostEl.querySelector('input[type=hidden]');
+  if(opts.size==='sm') hostEl.classList.add('size-sm');
+  if(opts.inputStyle) input.style.cssText=opts.inputStyle;
+  // 占位文本：空值时显示自定义文案（如“全部类型”）
+  const basePlaceholder = opts.placeholder||'请选择';
+  function refreshPlaceholder(){ input.placeholder = (value ? value : basePlaceholder); }
+
+  // 面板挂到 body，fixed 定位，避免被表格容器 overflow 裁剪
+  const panel = document.createElement('div');
+  panel.className = 'combo-panel';
+  panel.innerHTML = '<div class="combo-panel-hd"></div><div class="combo-list"></div>';
+  document.body.appendChild(panel);
+  const listEl = panel.querySelector('.combo-list');
+  const hdEl = panel.querySelector('.combo-panel-hd');
+
+  let highlighted=-1, filtered=[], query='';
+
+  function syncHidden(){ if(hidden) hidden.value = value; if(clearBtn) clearBtn.hidden = !value; if(input && document.activeElement!==input){ input.value = value; } refreshPlaceholder(); }
+  function setOptions(next){ options=(next||[]).slice(); if(hostEl.isConnected && panel.classList.contains('show')) renderList(); }
+  function setValue(v, silent){ value = v||''; syncHidden(); if(!silent && opts.onChange){ try{opts.onChange(value);}catch(e){} } }
+
+  function matchScore(opt,q){
+    if(!q) return 1;
+    const low=String(opt).toLowerCase();
+    if(opts.emptyLabel && opt==='' && (opts.emptyLabel.toLowerCase().includes(q))) return 3;
+    if(low.includes(q)) return 3;
+    const ini=pyInitials(opt).toLowerCase();
+    if(ini.startsWith(q)) return 2;
+    if(ini.includes(q)) return 1.5;
+    return 0;
+  }
+  function buildList(){
+    const q=query.trim().toLowerCase();
+    const freq=comboFreq(key);
+    let arr=options.map(o=>({o, s:matchScore(o,q)})).filter(x=>x.s>0);
+    arr.sort((a,b)=>{ if(b.s!==a.s) return b.s-a.s; const fa=freq[a.o]||0,fb=freq[b.o]||0; if(fb!==fa) return fb-fa; return options.indexOf(a.o)-options.indexOf(b.o); });
+    filtered=arr.map(x=>x.o);
+  }
+  function renderList(){
+    buildList();
+    const q=query.trim().toLowerCase();
+    const freq=comboFreq(key);
+    const recent=comboRecent(key).filter(r=>options.includes(r));
+    let html='';
+    // 无搜索词时：最近使用置顶分组
+    if(!q && recent.length){
+      html+='<div class="combo-sec">🕘 最近使用</div>';
+      recent.slice(0,6).forEach(r=>{
+        const sel=(r===value)?' is-sel':'';
+        html+='<div class="combo-opt combo-recent-row'+sel+'" data-v="'+esc(r)+'"><span class="combo-opt-label">🕘 '+esc(r)+'</span>'+(freq[r]?'<span class="combo-opt-meta"><span class="combo-opt-count">'+freq[r]+'</span></span>':'')+'</div>';
+      });
+      html+='<div class="combo-sec">全部选项</div>';
+    }
+    filtered.forEach(o=>{
+      const sel=(o===value)?' is-sel':'';
+      const disp=(o===''&&opts.emptyLabel)?opts.emptyLabel:o;
+      let label;
+      if(q){ const low=String(disp).toLowerCase(); const idx=low.indexOf(q); if(idx>=0){ label=esc(disp.slice(0,idx))+'<mark>'+esc(disp.slice(idx,idx+q.length))+'</mark>'+esc(disp.slice(idx+q.length)); } else { label=esc(disp)+' <span class="combo-opt-py">'+esc(pyInitials(disp))+'</span>'; } }
+      else label=esc(disp);
+      html+='<div class="combo-opt-main combo-opt'+sel+'" data-v="'+esc(o)+'"><span class="combo-opt-label">'+label+'</span>'+(freq[o]?'<span class="combo-opt-meta"><span class="combo-opt-count">'+freq[o]+'</span></span>':'')+'</div>';
+    });
+    // 行内新建选项
+    const exact = options.some(o=>String(o).toLowerCase()===q);
+    if(opts.allowCreate && q && !exact){
+      html+='<div class="combo-create" data-create="1">＋ 新增选项「'+esc(query.trim())+'」并选中</div>';
+    }
+    if(!filtered.length && !(opts.allowCreate&&q&&!exact)){
+      html+='<div class="combo-empty">'+(q?'没有匹配「'+esc(query.trim())+'」的选项':'暂无选项')+'</div>';
+    }
+    listEl.innerHTML=html;
+    highlighted = filtered.length ? Math.min(Math.max(0,filtered.indexOf(value)), filtered.length-1) : (filtered.length?0:-1);
+    updateHl();
+  }
+  function updateHl(){
+    listEl.querySelectorAll('.combo-opt,.combo-create').forEach(el=>el.classList.remove('is-hl'));
+    const optEls=listEl.querySelectorAll('.combo-opt-main');
+    let el=null;
+    if(highlighted>=0 && optEls[highlighted]) el=optEls[highlighted];
+    const createEl=listEl.querySelector('.combo-create');
+    if(highlighted===filtered.length && createEl) el=createEl;
+    if(el){ el.classList.add('is-hl'); el.scrollIntoView({block:'nearest'}); }
+  }
+  function positionPanel(){
+    const r = hostEl.getBoundingClientRect();
+    const winW = window.innerWidth, winH = window.innerHeight;
+    const pad = 8;
+    panel.style.left='0px'; panel.style.top='0px'; // 先归零以获取真实尺寸
+    const pw = panel.offsetWidth || 260, ph = panel.offsetHeight || 300;
+    // 水平：优先与控件左对齐；右侧放不下则右对齐控件；再夹紧到屏幕内
+    let left = r.left;
+    if (left + pw > winW - pad) left = r.right - pw;
+    left = Math.max(pad, Math.min(left, winW - pw - pad));
+    // 垂直：优先向下展开；下方空间不足且上方更大时向上展开
+    const spaceBelow = winH - r.bottom;
+    let top;
+    if (spaceBelow >= ph + pad || r.top < spaceBelow) { top = r.bottom + 4; }
+    else { top = r.top - ph - 4; }
+    top = Math.max(pad, Math.min(top, winH - ph - pad));
+    panel.style.left = left + 'px';
+    panel.style.top = top + 'px';
+    panel.style.width = Math.max(r.width, 220) + 'px';
+  }
+  function open(){
+    if(__openCombo && __openCombo!==api) __openCombo._close();
+    query=''; input.value='';
+    const _ex=(options.find(o=>o && /[\u4e00-\u9fa5]/.test(o))||'');
+    const _py=_ex?pyInitials(_ex):'';
+    hdEl.textContent='共 '+options.length+' 项 · 输入名称或拼音首字母搜索'+(_py?('（如 '+_py.toLowerCase()+'='+_ex+'）'):'');
+    renderList(); panel.classList.add('show'); positionPanel(); hostEl.classList.add('is-open');
+    __openCombo=api; listEl.scrollTop=0;
+  }
+  function _close(){ panel.classList.remove('show'); hostEl.classList.remove('is-open'); if(__openCombo===api) __openCombo=null; if(document.activeElement!==input) input.value=value; query=''; }
+  function pick(v){ if(v!=='') comboBump(key,v); setValue(v); _close(); if(opts.onPick){ try{opts.onPick(v);}catch(e){} } if(opts.autoNext){ setTimeout(()=>{ if(typeof opts.autoNext==='function') opts.autoNext(); else focusNextControl(hostEl); },0); } }
+  function doCreate(){ const nv=query.trim(); if(!nv) return; if(opts.onCreate){ opts.onCreate(nv,()=>pick(nv)); } else { options.push(nv); pick(nv); } }
+
+  // 事件
+  input.addEventListener('focus',()=>{ input.value=''; refreshPlaceholder(); });
+  input.addEventListener('click',open);
+  arrowBtn.addEventListener('click',(e)=>{ e.preventDefault(); e.stopPropagation(); panel.classList.contains('show')?_close():open(); });
+  input.addEventListener('input',()=>{ query=input.value; if(!panel.classList.contains('show')) open(); else renderList(); });
+  input.addEventListener('keydown',(e)=>{
+    if(e.key==='Enter' && !panel.classList.contains('show')){ e.preventDefault(); open(); return; }
+    if(e.key==='ArrowDown'){ e.preventDefault(); if(!panel.classList.contains('show')) open(); else { highlighted=Math.min(highlighted+1,filtered.length); if(highlighted===filtered.length && !(opts.allowCreate && query.trim() && !options.some(o=>String(o).toLowerCase()===query.trim().toLowerCase()))) highlighted=0; updateHl(); } }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); if(panel.classList.contains('show')){ if(highlighted<=0){ highlighted=filtered.length-1; } else highlighted--; updateHl(); } }
+    else if(e.key==='Enter'){ if(panel.classList.contains('show')){ e.preventDefault(); const createEl=listEl.querySelector('.combo-create'); if(highlighted===filtered.length && createEl){ doCreate(); } else if(filtered[highlighted]!==undefined){ pick(filtered[highlighted]); } else if(opts.allowCreate&&query.trim()){ doCreate(); } } }
+    else if(e.key==='Escape'){ e.preventDefault(); _close(); input.blur(); }
+  });
+  input.addEventListener('blur',()=>{ input.value=value; refreshPlaceholder(); setTimeout(()=>{ if(__openCombo===api) _close(); },120); });
+  clearBtn.addEventListener('click',(e)=>{ e.stopPropagation(); comboBumpClear(); setValue(''); input.value=''; _close(); });
+  function comboBumpClear(){}
+  listEl.addEventListener('mousedown',(e)=>{
+    const opt=e.target.closest('.combo-opt'); const cr=e.target.closest('.combo-create');
+    if(cr){ e.preventDefault(); doCreate(); return; }
+    if(opt){ e.preventDefault(); pick(opt.dataset.v); }
+  });
+
+  syncHidden();
+  if(opts.value) input.value=value;
+  const api={ el:hostEl, input, getValue:()=>value, setValue:(v,s)=>{ comboBump(key,v); setValue(v,s); }, getHidden:()=>hidden, setOptions, refresh:()=>{ if(hostEl.isConnected){ if(panel.classList.contains('show')) renderList(); syncHidden(); } }, open, close:_close, _close,
+    _panelContains:(t)=>panel.contains(t), _reposition:()=>{ if(panel.classList.contains('show')) positionPanel(); },
+    destroy:()=>{ _close(); panel.remove(); if(opts.id) delete __combos[opts.id]; if(opts.name) delete __combos[opts.name]; } };
+  if(opts.id) __combos[opts.id]=api;
+  if(opts.name) __combos[opts.name]=api;
+  return api;
+}
+
+// 全局：点击外部/滚动/缩放 时收起并定位面板
+document.addEventListener('mousedown',(e)=>{ if(__openCombo && __openCombo.el && !__openCombo.el.contains(e.target) && !__openCombo._panelContains(e.target)) __openCombo._close(); },true);
+window.addEventListener('scroll',()=>{ if(__openCombo){ if(__openCombo.el && __openCombo.el.isConnected && __openCombo.el.getBoundingClientRect().height>0) __openCombo._reposition(); else __openCombo._close(); } },true);
+window.addEventListener('resize',()=>{ if(__openCombo) __openCombo._close(); });
+
+// 自动跳到下一个可录入控件（提升连续录入速度）
+function focusNextControl(fromEl){
+  const form=fromEl.closest('form') || document;
+  const ctrls=Array.from(form.querySelectorAll('input:not([type=hidden]),select,textarea,.combo-input'));
+  // 找到当前 combo-input 之后的第一个空文本框/下拉
+  const idx=ctrls.indexOf(fromEl.querySelector('.combo-input'));
+  for(let i=idx+1;i<ctrls.length;i++){ const c=ctrls[i]; if(c.disabled||c.offsetParent===null) continue; if(c.classList.contains('combo-input')){ c.focus(); return; } if(c.type==='text'||c.type==='date'||c.tagName==='TEXTAREA'){ if(!c.value){ c.focus(); return; } } }
+}
+
+// 分段选择器
+function createSeg(host, opts){
+  const el=(typeof host==='string')?document.querySelector(host):host;
+  if(!el) return null;
+  opts=opts||{};
+  let value=opts.value||(opts.options&&opts.options[0])||'';
+  function render(){
+    el.innerHTML=(opts.options||[]).map(o=>'<button type="button" class="seg-btn'+(o===value?' active':'')+(opts.colorMap&&opts.colorMap[o]?' lv-'+opts.colorMap[o]:'')+'" data-v="'+esc(o)+'">'+esc(o)+'</button>').join('');
+  }
+  el.addEventListener('click',(e)=>{ const b=e.target.closest('.seg-btn'); if(!b) return; value=b.dataset.v; render(); if(opts.onChange){ try{opts.onChange(value);}catch(err){} } });
+  render();
+  const api={ getValue:()=>value, setValue:(v)=>{ value=v||value; render(); } };
+  if(opts.name) __combos['__seg_'+opts.name]=api;
+  if(opts.id) __combos['__seg_'+opts.id]=api;
+  return api;
+}
+
 let currentPage = 1, pageSize = 15;
 let charts = {};
 let filterYear = '';
@@ -1263,11 +1574,11 @@ function showPage(pageId) {
   const titles = {dashboard:'数据看板',entry:'快捷录入',records:'记录查询',deleted:'最近删除','batch-entry':'批量录入','analysis-type':'按异物类型分析','analysis-workshop':'按车间分析','analysis-time':'按时间趋势分析','analysis-product':'按产品分析','analysis-person':'按发现人分析','analysis-risk':'风险等级分析',config:'系统配置',oplog:'操作日志','import-export':'导入导出'};
   document.getElementById('pageTitle').textContent = titles[pageId] || pageId;
   if (pageId === 'dashboard') renderDashboard();
-  else if (pageId === 'records') renderRecords();
+  else if (pageId === 'records') { ensureFilterCombos(); renderRecords(); }
   else if (pageId === 'deleted') { loadDeletedRecords().then(() => renderDeletedRecords()); }
   else if (pageId === 'oplog') renderOpLog();
   else if (pageId === 'entry') initEntryForm();
-  else if (pageId === 'batch-entry') renderBatchTable();
+  else if (pageId === 'batch-entry') { const pf=document.getElementById('batchPrefill'); if(pf && !pf.dataset.init){ try{ pf.checked=(localStorage.getItem('fy_batch_prefill')==='1'); }catch(e){} pf.dataset.init='1'; } const tbl0=document.getElementById('batchTable'); if(tbl0){ try{ if(localStorage.getItem('fy_batch_more')==='1') tbl0.classList.add('show-more'); }catch(e){} } renderBatchTable(); }
   else if (pageId === 'config') renderConfig();
   else if (pageId.startsWith('analysis-')) renderAnalysis(pageId.replace('analysis-',''));
   document.getElementById('sidebar').classList.remove('open');
@@ -1496,40 +1807,93 @@ function renderLineChart(canvasId, labels, data) {
 }
 
 // ============ ENTRY FORM ============
-function initEntryForm() {
+let entryCombos = {}, entrySegs = {};
+function entryOptionSets(){
+  return {
+    products: (config.products||[]).slice(),
+    workshops: (config.workshops||[]).slice(),
+    processes: (config.processes||[]).slice(),
+    foreignTypes: (config.foreignTypes||[]).slice(),
+    discoverers: (config.discoverers||[]).slice()
+  };
+}
+function ensureEntryOption(field, val){
+  const c = entryCombos[field];
+  if(!c || !val) return;
+  // 当前值不在选项中（编辑旧数据）则临时补上
+  c._ensure && c._ensure(val);
+}
+
+function initEntryForm(){
   const form = document.getElementById('entryForm');
+  // 销毁上一次创建的 combo/seg（避免面板节点泄漏）
+  Object.keys(entryCombos).forEach(k=>{ try{ entryCombos[k].destroy && entryCombos[k].destroy(); }catch(e){} });
+  entryCombos={}; entrySegs={};
   form.reset();
   document.getElementById('editId').value = '';
   document.getElementById('submitBtn').textContent = '💾 保存记录';
-  
-  // Populate selects
-  const workshopSelect = form.querySelector('[name="workshop"]');
-  workshopSelect.innerHTML = '<option value="">请选择</option>' + config.workshops.map(w => '<option value="' + esc(w) + '">' + esc(w) + '</option>').join('');
-  
-  const typeSelect = form.querySelector('[name="foreignType"]');
-  typeSelect.innerHTML = '<option value="">请选择</option>' + config.foreignTypes.map(t => '<option value="' + esc(t) + '">' + esc(t) + '</option>').join('');
-  
-  const discovererSelect = form.querySelector('[name="discoverer"]');
-  discovererSelect.innerHTML = '<option value="">请选择</option>' + config.discoverers.map(d => '<option value="' + esc(d) + '">' + esc(d) + '</option>').join('');
-  
-  // Populate selects
-  const productNameSelect = document.querySelector('select[name="productName"]');
-  if (productNameSelect) {
-    const currentVal = productNameSelect.value;
-    productNameSelect.innerHTML = '<option value="">请选择</option>' + config.products.map(p => '<option value="' + esc(p) + '">' + esc(p) + '</option>').join('');
-    if (currentVal) productNameSelect.value = currentVal;
-  }
-  const processSelect = document.querySelector('select[name="process"]');
-  if (processSelect) {
-    const currentVal = processSelect.value;
-    processSelect.innerHTML = '<option value="">请选择</option>' + config.processes.map(p => '<option value="' + esc(p) + '">' + esc(p) + '</option>').join('');
-    if (currentVal) processSelect.value = currentVal;
-  }
-  
-  // Set default date (use local time, not UTC)
-  const now = new Date();
-  const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
-  form.querySelector('[name="discoverTime"]').value = today;
+
+  const sets = entryOptionSets();
+  const mk = (id, name, keyName, placeholder, required) => {
+    entryCombos[name] = createCombo('#'+id, {
+      name, key: keyName, placeholder, allowCreate:true, autoNext:true,
+      options: sets[keyName], onChange: updateEntryProgress
+    });
+    entryCombos[name]._ensure = function(v){
+      const cur = (sets[this.__keyName]||[]);
+      if(cur.indexOf(v)<0){ cur.push(v); this.setOptions(cur.slice()); }
+    };
+    entryCombos[name].__keyName = keyName;
+  };
+  mk('c_productName','productName','products','搜索或选择产品…',true);
+  mk('c_workshop','workshop','workshops','搜索或选择车间…',true);
+  mk('c_process','process','processes','搜索或选择工序…',false);
+  mk('c_foreignType','foreignType','foreignTypes','搜索或选择异物类型…',true);
+  mk('c_discoverer','discoverer','discoverers','搜索或选择发现人…',true);
+
+  entrySegs.riskLevel = createSeg('#seg_riskLevel', { name:'riskLevel', options:['未评估','低风险','中风险','高风险','重大风险'], value:'未评估', colorMap:{'低风险':'low','中风险':'mid','高风险':'high','重大风险':'critical'} });
+  entrySegs.handleResult = createSeg('#seg_handleResult', { name:'handleResult', options:['待处理','已处理','已关闭'], value:'待处理' });
+
+  const now=new Date();
+  form.querySelector('[name="discoverTime"]').value = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  updateEntryProgress();
+}
+
+// 发现时间快捷按钮
+function setDiscoverTime(offsetDays){
+  const d=new Date(); d.setDate(d.getDate()+offsetDays);
+  document.querySelector('#entryForm [name="discoverTime"]').value = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  updateEntryProgress();
+}
+
+// 必填进度提示
+function updateEntryProgress(){
+  const el=document.getElementById('entryProgress'); if(!el) return;
+  if(document.getElementById('editId').value){ el.textContent=''; el.classList.remove('ok'); return; }
+  const req=[['productName','产品'],['workshop','车间'],['foreignType','类型'],['discoverer','发现人']];
+  const done=req.filter(([f])=>entryCombos[f] && entryCombos[f].getValue()).length;
+  if(done===0){ el.textContent=''; el.classList.remove('ok'); }
+  else { el.textContent='· 必填 '+done+'/'+req.length+(done===req.length?' ✓':''); el.classList.toggle('ok', done===req.length); }
+}
+
+// 保存并继续（保留车间/发现人/时间，清空其余，适合连续录入）
+async function saveAndContinue(){
+  const form=document.getElementById('entryForm');
+  if(document.getElementById('editId').value){ await saveRecord({ preventDefault(){}, target:form }); return; }
+  window.__continueMode=true;
+  let ok=false;
+  try{ ok=await saveRecord({ preventDefault(){}, target:form }); } finally { window.__continueMode=false; }
+  if(ok===false) return;
+  const keepWs=entryCombos.workshop?entryCombos.workshop.getValue():'';
+  const keepDc=entryCombos.discoverer?entryCombos.discoverer.getValue():'';
+  const keepDt=form.querySelector('[name="discoverTime"]').value;
+  initEntryForm();
+  if(keepWs) entryCombos.workshop.setValue(keepWs,true);
+  if(keepDc) entryCombos.discoverer.setValue(keepDc,true);
+  form.querySelector('[name="discoverTime"]').value=keepDt;
+  updateEntryProgress();
+  const first=document.querySelector('#c_productName .combo-input'); if(first) first.focus();
+  toast('已保存，可继续录入下一条');
 }
 
 async function saveRecord(event) {
@@ -1540,23 +1904,36 @@ async function saveRecord(event) {
   const record = {
     // 编辑时沿用原 id（可能是 UUID 或旧时间戳，不能 parseInt）；新增时生成全局唯一 id
     id: editId ? editId : String(generateClientId()),
-    productName: form.productName.value.trim(),
+    productName: (entryCombos.productName?entryCombos.productName.getValue():form.productName.value).trim(),
     batchNo: form.batchNo.value.trim(),
-    workshop: form.workshop.value,
-    process: form.process.value.trim(),
+    workshop: entryCombos.workshop?entryCombos.workshop.getValue():form.workshop.value,
+    process: (entryCombos.process?entryCombos.process.getValue():form.process.value).trim(),
     discoverTime: form.discoverTime.value,
-    foreignType: form.foreignType.value,
-    discoverer: form.discoverer.value,
-    riskLevel: form.riskLevel.value,
+    foreignType: entryCombos.foreignType?entryCombos.foreignType.getValue():form.foreignType.value,
+    discoverer: entryCombos.discoverer?entryCombos.discoverer.getValue():form.discoverer.value,
+    riskLevel: entrySegs.riskLevel?entrySegs.riskLevel.getValue():form.riskLevel.value,
     description: form.description.value.trim(),
     sourceAnalysis: form.sourceAnalysis.value.trim(),
     handleMeasure: form.handleMeasure.value.trim(),
-    handleResult: form.handleResult.value,
+    handleResult: entrySegs.handleResult?entrySegs.handleResult.getValue():form.handleResult.value,
     responsible: form.responsible.value.trim(),
     rectification: form.rectification.value.trim(),
     remark: form.remark.value.trim(),
   };
   record.client_id = record.id;
+
+  // 必填校验（combo 不触发原生 required）
+  const missing=[];
+  if(!record.productName) missing.push('产品名称');
+  if(!record.workshop) missing.push('生产车间');
+  if(!record.discoverTime) missing.push('发现时间');
+  if(!record.foreignType) missing.push('异物类型');
+  if(!record.discoverer) missing.push('发现人');
+  if(missing.length){ toast('请填写必填项：'+missing.join('、'),'error'); return false; }
+  // 记录使用频次（供下拉“常用/最近”排序）
+  comboBump('products',record.productName); comboBump('workshops',record.workshop);
+  comboBump('foreignTypes',record.foreignType); comboBump('discoverers',record.discoverer);
+  if(record.process) comboBump('processes',record.process);
   
   try {
     const savedRecord = await saveRecordToDB(record);
@@ -1564,12 +1941,12 @@ async function saveRecord(event) {
     populateMonthFilters();
     addLog(editId ? '编辑记录' : '新增记录', '产品:' + record.productName + ', 批号:' + (record.batchNo||'-') + ', 车间:' + record.workshop + ', 工序:' + (record.process||'-') + ', 类型:' + record.foreignType + ', 发现人:' + record.discoverer + ', 风险:' + (record.riskLevel||'-') + ', 时间:' + (record.discoverTime||'-'));
     toast('保存成功！');
-    showPage('records');
+    if(!window.__continueMode) showPage('records');
+    return true;
   } catch (err) {
     toast('保存失败: ' + err.message, 'error');
+    return false;
   }
-  
-  return false;
 }
 
 function resetForm() {
@@ -1587,8 +1964,8 @@ function getFilteredRecords() {
   const keyword = document.getElementById('filterKeyword').value.trim().toLowerCase();
   const dateFrom = document.getElementById('filterDateFrom').value;
   const dateTo = document.getElementById('filterDateTo').value;
-  const typeFilter = document.getElementById('filterType').value;
-  const workshopFilter = document.getElementById('filterWorkshop').value;
+  const typeFilter = __combos.filterType ? __combos.filterType.getValue() : (document.getElementById('filterType')||{}).value||'';
+  const workshopFilter = __combos.filterWorkshop ? __combos.filterWorkshop.getValue() : (document.getElementById('filterWorkshop')||{}).value||'';
   const riskFilter = document.getElementById('filterRisk').value;
   const statusFilter = document.getElementById('filterStatus').value;
 
@@ -1650,13 +2027,20 @@ function renderRecords() {
   paginationHtml += '<button ' + (currentPage === totalPages ? 'disabled' : '') + ' onclick="goToPage(' + (currentPage + 1) + ')">›</button>';
   document.getElementById('recordsPagination').innerHTML = paginationHtml;
   
-  // Populate filter selects (preserve current selection)
-  const curType = document.getElementById('filterType').value;
-  const curWs = document.getElementById('filterWorkshop').value;
-  document.getElementById('filterType').innerHTML = '<option value="">全部类型</option>' + config.foreignTypes.map(t => '<option value="' + esc(t) + '">' + esc(t) + '</option>').join('');
-  document.getElementById('filterWorkshop').innerHTML = '<option value="">全部车间</option>' + config.workshops.map(w => '<option value="' + esc(w) + '">' + esc(w) + '</option>').join('');
-  document.getElementById('filterType').value = curType;
-  document.getElementById('filterWorkshop').value = curWs;
+  // 刷新筛选下拉选项（combo 已创建时仅更新选项集，保留当前选择）
+  if(__combos.filterType){ __combos.filterType.setOptions([''].concat(config.foreignTypes)); }
+  if(__combos.filterWorkshop){ __combos.filterWorkshop.setOptions([''].concat(config.workshops)); }
+}
+
+// 创建记录页筛选用的可搜索下拉
+let _filtersBuilt=false;
+function ensureFilterCombos(){
+  if(_filtersBuilt) return;
+  __combos.filterType = createCombo('#c_filterType', { id:'filterType', placeholder:'全部类型 ▾', emptyLabel:'全部类型', key:'filterType',
+    options:[''].concat(config.foreignTypes), onChange:()=>{ renderRecords(); } });
+  __combos.filterWorkshop = createCombo('#c_filterWorkshop', { id:'filterWorkshop', placeholder:'全部车间 ▾', emptyLabel:'全部车间', key:'filterWorkshop',
+    options:[''].concat(config.workshops), onChange:()=>{ renderRecords(); } });
+  _filtersBuilt=true;
 }
 
 function goToPage(page) {
@@ -1695,46 +2079,33 @@ function editRecord(id) {
   const r = records.find(rec => String(rec.id) === String(id));
   if (!r) return;
   
-  // 先切换到录入页（会调用 initEntryForm 重置表单和选项）
+  // 先切换到录入页（会调用 initEntryForm 重建选项）
   showPage('entry');
   
   const form = document.getElementById('entryForm');
   document.getElementById('editId').value = r.id;
-  
-  // 辅助函数：确保 select 有该值，如果没有则添加选项
-  function ensureSelectValue(selectName, value) {
-    if (!value) return;
-    const select = form.querySelector('[name="' + selectName + '"]');
-    if (!select) return;
-    // 检查值是否在选项中
-    const hasOption = Array.from(select.options).some(opt => opt.value === value);
-    if (!hasOption) {
-      // 添加选项
-      const option = document.createElement('option');
-      option.value = value;
-      option.textContent = value;
-      select.appendChild(option);
-    }
-    select.value = value;
-  }
-  
-  // 设置所有字段
-  ensureSelectValue('productName', r.productName);
+
+  // 通过 combo 设置值（若原值不在配置选项中则临时补充）
+  const setCombo=(f,v)=>{ if(entryCombos[f]){ entryCombos[f]._ensure && entryCombos[f]._ensure(v); entryCombos[f].setValue(v||'',true); } };
+  setCombo('productName', r.productName);
+  setCombo('workshop', r.workshop);
+  setCombo('process', r.process);
+  setCombo('foreignType', r.foreignType);
+  setCombo('discoverer', r.discoverer);
+  if(entrySegs.riskLevel) entrySegs.riskLevel.setValue(r.riskLevel||'未评估');
+  if(entrySegs.handleResult) entrySegs.handleResult.setValue(r.handleResult||'待处理');
+
+  // 设置普通字段
   form.batchNo.value = r.batchNo || '';
-  ensureSelectValue('workshop', r.workshop);
-  ensureSelectValue('process', r.process);
   form.discoverTime.value = r.discoverTime || '';
-  ensureSelectValue('foreignType', r.foreignType);
-  ensureSelectValue('discoverer', r.discoverer);
-  form.riskLevel.value = r.riskLevel || '未评估';
   form.description.value = r.description || '';
   form.sourceAnalysis.value = r.sourceAnalysis || '';
   form.handleMeasure.value = r.handleMeasure || '';
-  form.handleResult.value = r.handleResult || '待处理';
   form.responsible.value = r.responsible || '';
   form.rectification.value = r.rectification || '';
   form.remark.value = r.remark || '';
   document.getElementById('submitBtn').textContent = '💾 更新记录';
+  if(typeof updateEntryProgress==='function') updateEntryProgress();
 }
 
 // deleteRecord replaced by confirmDeleteRecord (see batch actions section)
@@ -1993,6 +2364,8 @@ function removeConfig(key, idx) {
   });
 }
 function renderConfig() {
+  // 配置变更后刷新录入/批量/筛选下拉选项
+  if (typeof refreshAllCombos==='function') { try{ refreshAllCombos(); }catch(e){} }
   // 按下标传参，避免名称中的引号击穿 HTML 属性（P04）
   const renderList = (elId, key) => {
     document.getElementById(elId).innerHTML = (config[key] || []).map((t, i) => '<div class="config-tag">' + esc(t) + ' <span class="remove" onclick="removeConfig(\'' + key + '\',' + i + ')">×</span></div>').join('');
@@ -2057,6 +2430,21 @@ async function addProcess() {
   renderConfig();
   document.getElementById('newProcessName').value = '';
   toast('已添加: ' + n);
+}
+
+// 配置变更后刷新所有已建 combo 的选项集
+function refreshAllCombos(){
+  const sets=entryOptionSets();
+  ['productName','workshop','process','foreignType','discoverer'].forEach(f=>{
+    const c=entryCombos[f]; if(!c) return;
+    const kn=c.__keyName, cur=c.getValue();
+    let arr=(sets[kn]||[]).slice();
+    if(cur && arr.indexOf(cur)<0) arr.push(cur);
+    c.setOptions(arr);
+  });
+  if(__combos.filterType) __combos.filterType.setOptions([''].concat(config.foreignTypes));
+  if(__combos.filterWorkshop) __combos.filterWorkshop.setOptions([''].concat(config.workshops));
+  if (typeof window!=='undefined' && window.remountBatchCombos) { try{ window.remountBatchCombos(); }catch(e){} }
 }
 
 async function resetConfig() {
@@ -2596,17 +2984,42 @@ function updateClock() {
 
 // ============ BATCH ENTRY ============
 let batchRows = [];
+let _batchCombos = [];   // 当前表格已挂载的下拉实例
+
+function batchPrefillOn(){ const el=document.getElementById('batchPrefill'); return !!(el && el.checked); }
+function onBatchPrefillToggle(){ try{ localStorage.setItem('fy_batch_prefill', batchPrefillOn()?'1':'0'); }catch(e){} }
 
 function addBatchRow() {
   const id = Date.now() + Math.random();
-  batchRows.push({
+  const prev = batchRows[batchRows.length-1];
+  const base = {
     id,
     productName: '', batchNo: '', workshop: '', process: '',
     discoverTime: getTodayStr(),
     foreignType: '', discoverer: '', riskLevel: '未评估',
     description: '', sourceAnalysis: '', handleMeasure: '',
     handleResult: '待处理', responsible: '', rectification: '', remark: ''
-  });
+  };
+  if (prev && batchPrefillOn()) {
+    // 沿用上一行的车间/工序/类型/发现人/风险，仅换批次与描述类字段
+    base.workshop = prev.workshop; base.process = prev.process;
+    base.foreignType = prev.foreignType; base.discoverer = prev.discoverer;
+    base.riskLevel = prev.riskLevel; base.handleResult = prev.handleResult||'待处理';
+    base.discoverTime = prev.discoverTime || getTodayStr();
+  }
+  batchRows.push(base);
+  renderBatchTable();
+  const el = document.querySelector('#batchBody .bcombo[data-idx="'+(batchRows.length-1)+'"] .combo-input');
+  if (el) setTimeout(()=>el.focus(), 30);
+}
+
+// 复制一行（插到当前行后面），快速录相似记录
+function duplicateBatchRow(idx){
+  if(idx<0||idx>=batchRows.length) return;
+  const src=batchRows[idx];
+  const copy={...src, id:Date.now()+Math.random(), _status:'', _error:''};
+  delete copy._status; delete copy._error;
+  batchRows.splice(idx+1,0,copy);
   renderBatchTable();
 }
 
@@ -2618,6 +3031,10 @@ function batchOpt(v, sel) {
 function renderBatchTable() {
   const tbody = document.getElementById('batchBody');
   if (!tbody) return;
+  const tbl = document.getElementById('batchTable');
+  const btn = document.getElementById('batchMoreToggle');
+  const expanded = tbl && tbl.classList.contains('show-more');
+  if (btn) btn.textContent = expanded ? '▼ 收起额外字段' : '▶ 展开更多字段';
   if (batchRows.length === 0) {
     tbody.innerHTML = '<tr><td colspan="17" style="text-align:center;padding:40px;color:#94a3b8">点击"添加一行"开始录入</td></tr>';
     document.getElementById('batchCount').textContent = '共 0 条待提交';
@@ -2651,29 +3068,30 @@ function renderBatchTable() {
     }
 
     html += '<tr data-batch-idx="' + idx + '" style="' + rowStyle + '">' +
-      '<td>' + (status === 'success' ? statusIcon : statusIcon + ' <button class="btn btn-sm btn-danger" onclick="removeBatchRow('+idx+')" style="padding:2px 6px;font-size:11px">✕</button>') + '</td>' +
+      '<td>' + (status === 'success' ? statusIcon : statusIcon + ' <button class="btn btn-sm btn-outline" onclick="duplicateBatchRow('+idx+')" style="padding:2px 6px;font-size:11px" title="复制此行，快速录相似记录">⧉</button> <button class="btn btn-sm btn-danger" onclick="removeBatchRow('+idx+')" style="padding:2px 6px;font-size:11px">✕</button>') + '</td>' +
       '<td>' + (idx+1) + '</td>' +
-      '<td><select class="form-select" style="min-width:100px;padding:4px 8px;font-size:12px" onchange="updateBatchRow('+idx+',\'productName\',this.value)"><option value="">请选择</option>' + productOpts + '</select></td>' +
-      '<td><input class="form-input" style="min-width:100px;padding:4px 8px;font-size:12px" value="'+esc(row.batchNo||'')+'" onchange="updateBatchRow('+idx+',\'batchNo\',this.value)" placeholder="批号"></td>' +
-      '<td><select class="form-select" style="min-width:100px;padding:4px 8px;font-size:12px" onchange="updateBatchRow('+idx+',\'workshop\',this.value)"><option value="">请选择</option>' + workshopOpts + '</select></td>' +
-      '<td><select class="form-select" style="min-width:80px;padding:4px 8px;font-size:12px" onchange="updateBatchRow('+idx+',\'process\',this.value)"><option value="">请选择</option>' + processOpts + '</select></td>' +
-      '<td><input class="form-input" type="date" style="min-width:120px;padding:4px 8px;font-size:12px" value="'+esc(row.discoverTime||'')+'" onchange="updateBatchRow('+idx+',\'discoverTime\',this.value)"></td>' +
-      '<td><select class="form-select" style="min-width:80px;padding:4px 8px;font-size:12px" onchange="updateBatchRow('+idx+',\'foreignType\',this.value)"><option value="">请选择</option>' + typeOpts + '</select></td>' +
-      '<td><select class="form-select" style="min-width:80px;padding:4px 8px;font-size:12px" onchange="updateBatchRow('+idx+',\'discoverer\',this.value)"><option value="">请选择</option>' + discovererOpts + '</select></td>' +
-      '<td><select class="form-select" style="min-width:80px;padding:4px 8px;font-size:12px" onchange="updateBatchRow('+idx+',\'riskLevel\',this.value)">' + riskOpts + '</select></td>' +
-      '<td><input class="form-input" style="min-width:100px;padding:4px 8px;font-size:12px" value="'+esc(row.description||'')+'" onchange="updateBatchRow('+idx+',\'description\',this.value)" placeholder="描述"></td>' +
-      '<td><input class="form-input" style="min-width:100px;padding:4px 8px;font-size:12px" value="'+esc(row.sourceAnalysis||'')+'" onchange="updateBatchRow('+idx+',\'sourceAnalysis\',this.value)" placeholder="来源"></td>' +
-      '<td><input class="form-input" style="min-width:100px;padding:4px 8px;font-size:12px" value="'+esc(row.handleMeasure||'')+'" onchange="updateBatchRow('+idx+',\'handleMeasure\',this.value)" placeholder="措施"></td>' +
-      '<td><select class="form-select" style="min-width:80px;padding:4px 8px;font-size:12px" onchange="updateBatchRow('+idx+',\'handleResult\',this.value)">' + resultOpts + '</select></td>' +
-      '<td><input class="form-input" style="min-width:70px;padding:4px 8px;font-size:12px" value="'+esc(row.responsible||'')+'" onchange="updateBatchRow('+idx+',\'responsible\',this.value)" placeholder="责任人"></td>' +
-      '<td><input class="form-input" style="min-width:100px;padding:4px 8px;font-size:12px" value="'+esc(row.rectification||'')+'" onchange="updateBatchRow('+idx+',\'rectification\',this.value)" placeholder="整改"></td>' +
-      '<td><input class="form-input" style="min-width:80px;padding:4px 8px;font-size:12px" value="'+esc(row.remark||'')+'" onchange="updateBatchRow('+idx+',\'remark\',this.value)" placeholder="备注"></td>' +
+      '<td><div class="bcombo" data-ckey="products" data-field="productName" data-idx="'+idx+'" data-value="'+esc(row.productName||'')+'" data-placeholder="产品"></div></td>' +
+      '<td><input class="form-input" value="'+esc(row.batchNo||'')+'" onchange="updateBatchRow('+idx+',\'batchNo\',this.value)" placeholder="批号"></td>' +
+      '<td><div class="bcombo" data-ckey="workshops" data-field="workshop" data-idx="'+idx+'" data-value="'+esc(row.workshop||'')+'" data-placeholder="车间"></div></td>' +
+      '<td><div class="bcombo" data-ckey="processes" data-field="process" data-idx="'+idx+'" data-value="'+esc(row.process||'')+'" data-placeholder="工序"></div></td>' +
+      '<td><input class="form-input" type="date" value="'+esc(row.discoverTime||'')+'" onchange="updateBatchRow('+idx+',\'discoverTime\',this.value)"></td>' +
+      '<td><div class="bcombo" data-ckey="foreignTypes" data-field="foreignType" data-idx="'+idx+'" data-value="'+esc(row.foreignType||'')+'" data-placeholder="类型"></div></td>' +
+      '<td><div class="bcombo" data-ckey="discoverers" data-field="discoverer" data-idx="'+idx+'" data-value="'+esc(row.discoverer||'')+'" data-placeholder="发现人"></div></td>' +
+      '<td class="col-more"><select class="form-select" onchange="updateBatchRow('+idx+',\'riskLevel\',this.value)">' + riskOpts + '</select></td>' +
+      '<td class="col-more"><input class="form-input" value="'+esc(row.description||'')+'" onchange="updateBatchRow('+idx+',\'description\',this.value)" placeholder="描述"></td>' +
+      '<td class="col-more"><input class="form-input" value="'+esc(row.sourceAnalysis||'')+'" onchange="updateBatchRow('+idx+',\'sourceAnalysis\',this.value)" placeholder="来源"></td>' +
+      '<td class="col-more"><input class="form-input" value="'+esc(row.handleMeasure||'')+'" onchange="updateBatchRow('+idx+',\'handleMeasure\',this.value)" placeholder="措施"></td>' +
+      '<td class="col-more"><select class="form-select" onchange="updateBatchRow('+idx+',\'handleResult\',this.value)">' + resultOpts + '</select></td>' +
+      '<td class="col-more"><input class="form-input" value="'+esc(row.responsible||'')+'" onchange="updateBatchRow('+idx+',\'responsible\',this.value)" placeholder="责任人"></td>' +
+      '<td class="col-more"><input class="form-input" value="'+esc(row.rectification||'')+'" onchange="updateBatchRow('+idx+',\'rectification\',this.value)" placeholder="整改"></td>' +
+      '<td class="col-more"><input class="form-input" value="'+esc(row.remark||'')+'" onchange="updateBatchRow('+idx+',\'remark\',this.value)" placeholder="备注"></td>' +
       '</tr>';
     if (status === 'failed' && row._error) {
       html += '<tr data-batch-err="' + idx + '" style="background:#fef2f2"><td colspan="17" style="padding:4px 12px;font-size:11px;color:#dc2626;border-bottom:2px solid #fecaca">❌ 提交失败：' + esc(row._error) + '</td></tr>';
     }
   });
   tbody.innerHTML = html;
+  mountBatchCombos();
   const pendingCount = batchRows.filter(r => r._status !== 'success').length;
   document.getElementById('batchCount').textContent = '共 ' + pendingCount + ' 条待提交';
 }
@@ -2683,6 +3101,40 @@ function updateBatchRow(idx, field, value) {
     batchRows[idx][field] = value;
   }
 }
+
+// 展开/收起“发现人”之后的扩展字段
+function toggleBatchMore(){
+  const tbl=document.getElementById('batchTable'); if(!tbl) return;
+  const on=tbl.classList.toggle('show-more');
+  try{ localStorage.setItem('fy_batch_more', on?'1':'0'); }catch(e){}
+  const btn=document.getElementById('batchMoreToggle'); if(btn) btn.textContent = on?'▼ 收起额外字段':'▶ 展开更多字段';
+}
+
+// 表格重绘后为每个 .bcombo 挂载可搜索下拉
+const BATCH_KEY_MAP = { products:'products', workshops:'workshops', processes:'processes', foreignTypes:'foreignTypes', discoverers:'discoverers' };
+const BATCH_FIELD_KEY = { products:'products', workshops:'workshops', processes:'processes', foreignTypes:'foreignTypes', discoverers:'discoverers' };
+function batchKeyValues(ckey){ return (config[ckey]||[]).slice(); }
+function mountBatchCombos(){
+  _batchCombos.forEach(c=>{ try{c.destroy();}catch(e){} }); _batchCombos=[];
+  document.querySelectorAll('#batchBody .bcombo').forEach(el=>{
+    const idx=+el.dataset.idx, ckey=el.dataset.ckey, field=el.dataset.field;
+    const row=batchRows[idx]; if(!row) return;
+    let opts=batchKeyValues(ckey); const cur=row[field];
+    if(cur && opts.indexOf(cur)<0) opts.push(cur);
+    const c=createCombo(el, { key:ckey, size:'sm', placeholder:el.dataset.placeholder||'选择…', options:opts, allowCreate:true, value:cur||'',
+      inputStyle:'padding:4px 4px 4px 8px;font-size:12px',
+      onChange:(v)=>{ updateBatchRow(idx, field, v); },
+      onCreate:(nv,done)=>{
+        if((config[ckey]||[]).includes(nv)){ toast('已存在，已选中','info'); done(); return; }
+        config[ckey].push(nv);
+        saveConfigToDB().then(()=>{ renderConfig(); }).catch(()=>{});
+        addLog('配置新增', '录入中新增'+ckey+'选项: '+nv);
+        done();
+      } });
+    if(c){ el._combo=c; _batchCombos.push(c); }
+  });
+}
+window.remountBatchCombos = function(){ if(document.getElementById('batchBody') && document.querySelectorAll('#batchBody .bcombo').length) mountBatchCombos(); };
 
 // P33: 提交过程中只更新单行状态样式，不全量重建表格（原 O(n²) 卡顿）
 function updateBatchRowStatusUI(idx) {
