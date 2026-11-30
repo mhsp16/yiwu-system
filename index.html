@@ -2588,7 +2588,7 @@ function renderAnalysis(type) {
     
     document.getElementById('riskStats').innerHTML = 
       '<div class="stat-card"><div class="stat-icon blue"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/></svg></div><div class="stat-info"><h3>' + riskEntries.length + '</h3><p>风险等级数</p></div></div>' +
-      '<div class="stat-card"><div class="stat-icon red"></div><div class="stat-info"><h3>' + highRisk.length + '</h3><p>高风险记录</p></div></div>';
+      '<div class="stat-card"><div class="stat-icon red"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg></div><div class="stat-info"><h3>' + highRisk.length + '</h3><p>高风险记录</p></div></div>';
     
     renderPieChart('chartRiskPie', riskEntries.map(e => e[0]), riskEntries.map(e => e[1]), riskEntries.map(e => getRiskColor(e[0])));
     
