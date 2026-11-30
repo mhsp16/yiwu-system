@@ -130,60 +130,7 @@ tr:hover{background:#f8fafc}
 .log-add{background:#dbeafe;color:#1e40af}
 .log-edit{background:#fef9c3;color:#854d0e}
 .log-import{background:#f3e8ff;color:#6b21a8}
-.dashboard-stats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-bottom:28px}
-.dashboard-stat-card{position:relative;background:#fff;border-radius:var(--radius);padding:20px 20px 18px 20px;border:1px solid #f1f5f9;box-shadow:var(--shadow-sm);transition:var(--transition);cursor:default;overflow:hidden}
-.dashboard-stat-card:hover{transform:translateY(-2px);box-shadow:0 8px 30px -10px rgba(15,23,42,.08)}
-.dashboard-stat-card .stat-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
-.dashboard-stat-card .stat-icon-wrap{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center}
-.dashboard-stat-card .stat-icon-wrap svg{width:20px;height:20px;stroke-width:2}
-.stat-icon-blue{background:linear-gradient(135deg,#eff6ff 0%,#dbeafe 100%);color:#2563eb}
-.stat-icon-purple{background:linear-gradient(135deg,#faf5ff 0%,#f3e8ff 100%);color:#9333ea}
-.stat-icon-orange{background:linear-gradient(135deg,#fff7ed 0%,#ffedd5 100%);color:#ea580c}
-.stat-icon-green{background:linear-gradient(135deg,#ecfdf5 0%,#dcfce7 100%);color:#059669}
-.stat-icon-red{background:linear-gradient(135deg,#fef2f2 0%,#fee2e2 100%);color:#dc2626}
-.stat-icon-cyan{background:linear-gradient(135deg,#ecfeff 0%,#cffafe 100%);color:#0891b2}
-.dashboard-stat-card .stat-value{font-size:28px;font-weight:800;line-height:1.1;letter-spacing:-.5px;color:#0f172a;margin-bottom:6px}
-.dashboard-stat-card .stat-label{font-size:12px;font-weight:600;color:#475569;margin-bottom:4px}
-.dashboard-stat-card .stat-desc{font-size:11px;color:#94a3b8;font-weight:500}
-.dashboard-stat-card .stat-pill{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:8px;font-size:11px;font-weight:700;margin-left:8px}
-.dashboard-stat-card .stat-pill.up{background:#dcfce7;color:#059669}
-.dashboard-stat-card .stat-pill.down{background:#fee2e2;color:#dc2626}
-.dashboard-stat-card .stat-pill.zero{background:#f1f5f9;color:#94a3b8}
-.dashboard-stat-card .stat-bar-wrap{position:absolute;left:0;right:0;bottom:0;height:3px;background:#f1f5f9}
-.dashboard-stat-card .stat-bar-fill{height:3px;border-radius:999px;transition:width .6s cubic-bezier(.4,0,.2,1)}
-.stat-bar-fill-blue{background:linear-gradient(90deg,#3b82f6,#2563eb)}
-.stat-bar-fill-purple{background:linear-gradient(90deg,#a855f7,#7c3aed)}
-.stat-bar-fill-orange{background:linear-gradient(90deg,#f97316,#ea580c)}
-.stat-bar-fill-green{background:linear-gradient(90deg,#10b981,#059669)}
-.stat-bar-fill-red{background:linear-gradient(90deg,#ef4444,#dc2626)}
-.stat-bar-fill-cyan{background:linear-gradient(90deg,#06b6d4,#0891b2)}
-/* ===== Detail edit modal (Linear/Vercel style) ===== */
-.detail-modal{max-width:760px}
-.detail-header{padding:18px 24px;border-bottom:1px solid #f1f5f9;background:linear-gradient(180deg,#fff 0%,#f8fafc 100%)}
-.detail-header-left{display:flex;align-items:center;gap:12px}
-.detail-header-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#2563eb;display:flex;align-items:center;justify-content:center;flex:none}
-.detail-title{font-size:16px;font-weight:700;color:#0f172a;margin:0;line-height:1.3}
-.detail-subtitle{font-size:12px;color:#94a3b8;font-weight:500}
-.detail-body{padding:22px 24px;background:#f8fafc}
-.detail-footer{padding:14px 24px;border-top:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between}
-.detail-footer-hint{font-size:12px;color:#94a3b8}
-.detail-footer-btns{display:flex;gap:10px}
-.detail-form{display:flex;flex-direction:column;gap:16px}
-.df-section{background:#fff;border:1px solid #eef2f7;border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
-.df-section-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#334155;margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed #eef2f7}
-.df-section-title svg{color:#64748b}
-.df-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
-.df{display:flex;flex-direction:column;gap:6px;min-width:0}
-.df-full{grid-column:1/-1}
-.df-label{font-size:12px;font-weight:600;color:#475569}
-.df-req{color:#ef4444;font-weight:700}
-.df-control{min-width:0}
-.df-input{width:100%;height:38px;padding:0 12px;border:1px solid #e2e8f0;border-radius:9px;font-size:13px;color:#0f172a;background:#fff;transition:border-color .15s,box-shadow .15s;box-sizing:border-box}
-.df-input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(59,130,246,.12)}
-.df-textarea{width:100%;padding:9px 12px;border:1px solid #e2e8f0;border-radius:9px;font-size:13px;color:#0f172a;background:#fff;resize:vertical;min-height:54px;font-family:inherit;line-height:1.5;box-sizing:border-box;transition:border-color .15s,box-shadow .15s}
-.df-textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(59,130,246,.12)}
-.detail-body .combo-input{height:38px;border-radius:9px;font-size:13px}
-@media(max-width:640px){.df-grid{grid-template-columns:1fr}}
+.dashboard-stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:24px}
 @media(max-width:1200px){.dashboard-stats{grid-template-columns:repeat(3,1fr)}}
 
 
@@ -559,23 +506,9 @@ tr.today-row td:first-child{font-weight:600}
 
 <!-- Detail Modal -->
 <div class="modal-overlay" id="detailModal">
-<div class="modal detail-modal">
-  <div class="modal-header detail-header">
-    <div class="detail-header-left">
-      <span class="detail-header-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
-      <div><h3 id="detailTitle" class="detail-title">编辑记录</h3><span class="detail-subtitle" id="detailSubtitle">查看并编辑该条异物发现记录</span></div>
-    </div>
-    <button class="modal-close" onclick="closeDetailModal()">&times;</button>
-  </div>
-  <div class="modal-body detail-body" id="detailBody"></div>
-  <div class="modal-footer detail-footer">
-    <span class="detail-footer-hint" id="detailFooterHint">修改后点击“保存”立即更新</span>
-    <div class="detail-footer-btns">
-      <button class="btn btn-outline" onclick="closeDetailModal()">取消</button>
-      <button class="btn btn-primary" id="detailSaveBtn" onclick="saveDetailRecord()"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2zM17 21v-8H7v8M7 3v5h8"/></svg>保存</button>
-    </div>
-  </div>
-</div></div>
+<div class="modal"><div class="modal-header"><h3 id="detailTitle">记录详情</h3><button class="modal-close" onclick="closeModal('detailModal')">×</button></div>
+<div class="modal-body" id="detailBody"></div>
+<div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('detailModal')">关闭</button><button class="btn btn-primary" id="detailEditBtn">编辑</button></div></div></div>
 
 
 
@@ -1786,7 +1719,6 @@ function renderDashboard() {
   const highRisk = filtered.filter(r => r.riskLevel === '高风险' || r.riskLevel === '重大风险').length;
   const highRiskPct = currentTotal ? (highRisk / currentTotal * 100).toFixed(1) : '0.0';
 
-
   // === 重复发生 Top1（同产品+同车间+同类型被多次发现） ===
   const repeatKey = r => (r.productName || '未知') + '|' + (r.workshop || '未知') + '|' + (r.foreignType || '未知');
   const repeatMap = {};
@@ -1802,29 +1734,15 @@ function renderDashboard() {
   const momHtml = '<span class="stat-trend ' + momClass + '">' + momText + '</span>';
   const momLine = '<p style="margin-top:4px;font-size:11px;color:#94a3b8">' + compareScope + '：' + compareTotal + ' 件</p>';
 
-    document.getElementById('dashboardStats').innerHTML = (function(){
-    const _B = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></svg>';
-    const _C = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
-    const _CLK = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
-    const _CHK = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
-    const _A = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
-    const _R = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>';
-    const _P = momPct === null ? '<span class="stat-pill zero">—</span>' : (momPct >= 0 ? '<span class="stat-pill up">↑' + momPct + '%</span>' : '<span class="stat-pill down">↓' + Math.abs(momPct) + '%</span>');
-    const _PP = currentTotal ? (pending / currentTotal * 100).toFixed(1) : '0.0';
-    const _HP = parseFloat(highRiskPct);
-    const _b1 = 100;
-    const _b2 = Math.min(100, Math.min(31, monthCount) / 31 * 100);
-    const _b3 = Math.min(100, currentTotal > 0 ? (pending / currentTotal * 100) : 0);
-    const _b4 = Math.min(100, rate);
-    const _b5 = Math.min(100, _HP);
-    const _b6 = Math.min(100, currentTotal > 0 ? Math.min(100, repeatCount / currentTotal * 100) : 0);
-    return '<div class="dashboard-stat-card"><div class="stat-top"><div class="stat-icon-wrap stat-icon-blue">' + _B + '</div></div><div class="stat-value">' + currentTotal + _P + '</div><div class="stat-label">发现总数</div><div class="stat-desc">' + currentScope + ' · ' + compareScope + '：' + compareTotal + '</div><div class="stat-bar-wrap"><div class="stat-bar-fill stat-bar-fill-blue" style="width:' + _b1 + '%"></div></div></div>' +
-      '<div class="dashboard-stat-card"><div class="stat-top"><div class="stat-icon-wrap stat-icon-purple">' + _C + '</div></div><div class="stat-value">' + monthCount + '</div><div class="stat-label">本月发现数</div><div class="stat-desc">日均 ' + avgDaily + ' 件</div><div class="stat-bar-wrap"><div class="stat-bar-fill stat-bar-fill-purple" style="width:' + _b2 + '%"></div></div></div>' +
-      '<div class="dashboard-stat-card"><div class="stat-top"><div class="stat-icon-wrap stat-icon-orange">' + _CLK + '</div></div><div class="stat-value">' + pending + '<span class="stat-pill orange">' + _PP + '%</span></div><div class="stat-label">待处理</div><div class="stat-desc">未完成整改项</div><div class="stat-bar-wrap"><div class="stat-bar-fill stat-bar-fill-orange" style="width:' + _b3 + '%"></div></div></div>' +
-      '<div class="dashboard-stat-card"><div class="stat-top"><div class="stat-icon-wrap stat-icon-green">' + _CHK + '</div></div><div class="stat-value">' + done + '<span class="stat-pill green">' + rate + '%</span></div><div class="stat-label">已处理</div><div class="stat-desc">共 ' + currentTotal + ' 条记录</div><div class="stat-bar-wrap"><div class="stat-bar-fill stat-bar-fill-green" style="width:' + _b4 + '%"></div></div></div>' +
-      '<div class="dashboard-stat-card"><div class="stat-top"><div class="stat-icon-wrap stat-icon-red">' + _A + '</div></div><div class="stat-value">' + highRisk + '<span class="stat-pill red">' + _HP.toFixed(1) + '%</span></div><div class="stat-label">高风险/重大风险</div><div class="stat-desc">需立即排查</div><div class="stat-bar-wrap"><div class="stat-bar-fill stat-bar-fill-red" style="width:' + _b5 + '%"></div></div></div>' +
-      '<div class="dashboard-stat-card"><div class="stat-top"><div class="stat-icon-wrap stat-icon-cyan">' + _R + '</div></div><div class="stat-value">' + repeatCount + '</div><div class="stat-label">重复发生</div><div class="stat-desc">' + (topRepeat ? 'Top: ' + esc(topRepeat[0].replace(/\|/g, ' · ')) : '暂无重复项') + '</div><div class="stat-bar-wrap"><div class="stat-bar-fill stat-bar-fill-cyan" style="width:' + _b6 + '%"></div></div></div>';
-  })();  renderTypeStats(filtered);
+  document.getElementById('dashboardStats').innerHTML =
+    '<div class="stat-card"><div class="stat-icon blue"><i><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></svg></i></div><div class="stat-info"><h3>' + currentTotal + momHtml + '</h3><p>发现总数（' + currentScope + '）</p>' + momLine + '</div></div>' +
+    '<div class="stat-card"><div class="stat-icon purple"><i><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></i></div><div class="stat-info"><h3>' + monthCount + '</h3><p>本月发现数</p><p style="margin-top:4px;font-size:11px;color:#94a3b8">日均 ' + avgDaily + ' 件</p></div></div>' +
+    '<div class="stat-card"><div class="stat-icon orange"><i><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 6v6l4 2"/></svg></i></div><div class="stat-info"><h3>' + pending + '</h3><p>待处理</p><p style="margin-top:4px;font-size:11px;color:#94a3b8">占比 ' + (currentTotal ? (pending / currentTotal * 100).toFixed(1) : '0.0') + '%</p></div></div>' +
+    '<div class="stat-card"><div class="stat-icon green"><i><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zm-2-7l3 3 5-5"/></svg></i></div><div class="stat-info"><h3>' + rate + '%</h3><p>处理完成率</p><p style="margin-top:4px;font-size:11px;color:#94a3b8">已处理 ' + done + ' 件</p></div></div>' +
+    '<div class="stat-card"><div class="stat-icon red"><i><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/></svg></i></div><div class="stat-info"><h3>' + highRisk + '</h3><p>高风险/重大风险</p><p style="margin-top:4px;font-size:11px;color:#94a3b8">占比 ' + highRiskPct + '%</p></div></div>' +
+    '<div class="stat-card"><div class="stat-icon cyan"><i><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4v6h6M23 20v-6h-6M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg></i></div><div class="stat-info"><h3>' + repeatCount + '</h3><p>重复发生次数</p>' + (topRepeat ? '<p style="margin-top:4px;font-size:11px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px" title="' + esc(topRepeat[0]) + '">Top：' + esc(topRepeat[0].replace(/\|/g, ' · ')) + '（' + topRepeat[1] + '次）</p>' : '<p style="margin-top:4px;font-size:11px;color:#94a3b8">暂无重复记录</p>') + '</div></div>';
+
+  renderTypeStats(filtered);
   renderWorkshopStats(filtered);
   renderRiskStats(filtered);
   renderDashboardCharts(filtered);
@@ -2225,131 +2143,31 @@ function goToPage(page) {
   renderRecords();
 }
 
-let detailCombos = {}, detailSegs = {};
-function destroyDetailWidgets(){
-  Object.keys(detailCombos).forEach(k=>{ try{ detailCombos[k].destroy && detailCombos[k].destroy(); }catch(e){} });
-  Object.keys(detailSegs).forEach(k=>{ try{ detailSegs[k].destroy && detailSegs[k].destroy(); }catch(e){} });
-  detailCombos={}; detailSegs={};
-}
-function closeDetailModal(){ destroyDetailWidgets(); closeModal('detailModal'); }
-
-function detailField(label, required, inner, full){
-  return '<div class="df'+(full?' df-full':'')+'">'+
-    '<label class="df-label">'+label+(required?' <span class="df-req">*</span>':'')+'</label>'+
-    '<div class="df-control">'+inner+'</div></div>';
-}
-function detailArea(label, key, val, ph){
-  return detailField(label, false, '<textarea class="df-textarea" id="'+key+'" rows="2" placeholder="'+(ph||'')+'">'+esc(val||'')+'</textarea>', true);
-}
-
 function viewRecord(id) {
   const r = records.find(rec => String(rec.id) === String(id));
   if (!r) return;
-  destroyDetailWidgets();
-  const sets = entryOptionSets();
-  document.getElementById('detailTitle').textContent = '编辑记录';
-  document.getElementById('detailSubtitle').textContent = (r.productName||'') + ' · ' + (r.workshop||'') + ' · ' + (r.discoverTime||'');
-
-  const html =
-    '<div class="detail-form">' +
-      '<div class="df-section"><div class="df-section-title"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>基本信息</div>' +
-        '<div class="df-grid">' +
-          detailField('产品名称', true, '<div id="d_productName"></div>') +
-          detailField('批号', false, '<input class="df-input" id="d_batchNo" value="'+esc(r.batchNo||'')+'" placeholder="可选">') +
-          detailField('生产车间', true, '<div id="d_workshop"></div>') +
-          detailField('工序', false, '<div id="d_process"></div>') +
-          detailField('发现时间', true, '<input type="date" class="df-input" id="d_discoverTime" value="'+esc(r.discoverTime||'')+'">') +
-          detailField('异物类型', true, '<div id="d_foreignType"></div>') +
-          detailField('发现人', true, '<div id="d_discoverer"></div>') +
-          detailField('责任人', false, '<input class="df-input" id="d_responsible" value="'+esc(r.responsible||'')+'" placeholder="可选">') +
-        '</div>' +
-      '</div>' +
-      '<div class="df-section"><div class="df-section-title"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>风险与处理</div>' +
-        '<div class="df-grid">' +
-          detailField('风险等级', false, '<div id="d_riskLevel"></div>', true) +
-          detailField('处理状态', false, '<div id="d_handleResult"></div>', true) +
-        '</div>' +
-      '</div>' +
-      '<div class="df-section"><div class="df-section-title"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>详细描述</div>' +
-        '<div class="df-grid">' +
-          detailArea('异物描述', 'd_description', r.description, '异物的具体情况…') +
-          detailArea('来源分析', 'd_sourceAnalysis', r.sourceAnalysis, '异物来源分析…') +
-          detailArea('处理措施', 'd_handleMeasure', r.handleMeasure, '已采取的处理措施…') +
-          detailArea('整改情况', 'd_rectification', r.rectification, '整改落实情况…') +
-          detailArea('备注', 'd_remark', r.remark, '其它补充说明…') +
-        '</div>' +
-      '</div>' +
-    '</div>';
-
+  
+  let html = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">';
+  html += '<div><strong>产品名称：</strong>' + esc(r.productName) + '</div>';
+  html += '<div><strong>批号：</strong>' + esc(r.batchNo || '-') + '</div>';
+  html += '<div><strong>车间：</strong>' + esc(r.workshop) + '</div>';
+  html += '<div><strong>工序：</strong>' + esc(r.process || '-') + '</div>';
+  html += '<div><strong>发现时间：</strong>' + esc(r.discoverTime) + '</div>';
+  html += '<div><strong>异物类型：</strong>' + esc(r.foreignType) + '</div>';
+  html += '<div><strong>发现人：</strong>' + esc(r.discoverer) + '</div>';
+  html += '<div><strong>风险等级：</strong>' + esc(r.riskLevel || '-') + '</div>';
+  html += '<div style="grid-column:1/-1"><strong>处理状态：</strong>' + esc(r.handleResult) + '</div>';
+  html += '<div style="grid-column:1/-1"><strong>责任人：</strong>' + esc(r.responsible || '-') + '</div>';
+  if (r.description) html += '<div style="grid-column:1/-1"><strong>描述：</strong>' + esc(r.description) + '</div>';
+  if (r.sourceAnalysis) html += '<div style="grid-column:1/-1"><strong>来源分析：</strong>' + esc(r.sourceAnalysis) + '</div>';
+  if (r.handleMeasure) html += '<div style="grid-column:1/-1"><strong>处理措施：</strong>' + esc(r.handleMeasure) + '</div>';
+  if (r.rectification) html += '<div style="grid-column:1/-1"><strong>整改情况：</strong>' + esc(r.rectification) + '</div>';
+  if (r.remark) html += '<div style="grid-column:1/-1"><strong>备注：</strong>' + esc(r.remark) + '</div>';
+  html += '</div>';
+  
   document.getElementById('detailBody').innerHTML = html;
-
-  const mkCombo=(host,name,key,opts,ph,val)=>{
-    const arr=opts.slice();
-    if(val && arr.indexOf(val)<0) arr.push(val);
-    detailCombos[name]=createCombo('#'+host,{name,key,placeholder:ph,allowCreate:true,options:arr});
-    detailCombos[name].setValue(val||'',true);
-  };
-  mkCombo('d_productName','productName','products',sets.products,'选择产品',r.productName);
-  mkCombo('d_workshop','workshop','workshops',sets.workshops,'选择车间',r.workshop);
-  mkCombo('d_process','process','processes',sets.processes,'选择工序',r.process);
-  mkCombo('d_foreignType','foreignType','foreignTypes',sets.foreignTypes,'选择类型',r.foreignType);
-  mkCombo('d_discoverer','discoverer','discoverers',sets.discoverers,'选择发现人',r.discoverer);
-  detailSegs.riskLevel=createSeg('#d_riskLevel',{name:'riskLevel',options:['未评估','低风险','中风险','高风险','重大风险'],value:r.riskLevel||'未评估'});
-  detailSegs.handleResult=createSeg('#d_handleResult',{name:'handleResult',options:['待处理','已处理','已关闭'],value:r.handleResult||'待处理'});
-
-  document.getElementById('detailSaveBtn').dataset.recId = String(r.id);
-  document.getElementById('detailFooterHint').textContent = '修改后点击“保存”立即更新';
+  document.getElementById('detailEditBtn').onclick = () => { closeModal('detailModal'); editRecord(id); };
   document.getElementById('detailModal').classList.add('show');
-}
-
-async function saveDetailRecord(){
-  const btn=document.getElementById('detailSaveBtn');
-  const id=btn.dataset.recId;
-  const r=records.find(rec=>String(rec.id)===String(id));
-  if(!r) return;
-  const g=(k)=>{ const el=document.getElementById('d_'+k); return el?el.value.trim():''; };
-  const record={
-    id: r.id, client_id: r.client_id != null ? r.client_id : r.id,
-    productName:(detailCombos.productName?detailCombos.productName.getValue():'').trim(),
-    batchNo:g('batchNo'),
-    workshop:detailCombos.workshop?detailCombos.workshop.getValue():'',
-    process:(detailCombos.process?detailCombos.process.getValue():'').trim(),
-    discoverTime:g('discoverTime'),
-    foreignType:detailCombos.foreignType?detailCombos.foreignType.getValue():'',
-    discoverer:detailCombos.discoverer?detailCombos.discoverer.getValue():'',
-    riskLevel:detailSegs.riskLevel?detailSegs.riskLevel.getValue():'未评估',
-    description:g('description'),
-    sourceAnalysis:g('sourceAnalysis'),
-    handleMeasure:g('handleMeasure'),
-    handleResult:detailSegs.handleResult?detailSegs.handleResult.getValue():'待处理',
-    responsible:g('responsible'),
-    rectification:g('rectification'),
-    remark:g('remark')
-  };
-  const missing=[];
-  if(!record.productName) missing.push('产品名称');
-  if(!record.workshop) missing.push('生产车间');
-  if(!record.discoverTime) missing.push('发现时间');
-  if(!record.foreignType) missing.push('异物类型');
-  if(!record.discoverer) missing.push('发现人');
-  if(missing.length){ toast('请填写必填项：'+missing.join('、'),'error'); return; }
-
-  btn.disabled=true; const old=btn.innerHTML; btn.innerHTML='保存中…';
-  try{
-    await saveRecordToDB(record);
-    await loadData(true);
-    populateMonthFilters();
-    addLog('编辑记录','产品:'+record.productName+', 车间:'+record.workshop+', 类型:'+record.foreignType+', 发现人:'+record.discoverer);
-    if(typeof refreshAllCombos==='function'){ try{ refreshAllCombos(); }catch(e){} }
-    renderRecords();
-    if(typeof renderDashboard==='function'){ try{ renderDashboard(); }catch(e){} }
-    toast('已保存修改','success');
-    closeDetailModal();
-  }catch(err){
-    console.error('detail save error', err);
-    toast('保存失败：'+(err.message||err),'error');
-    btn.disabled=false; btn.innerHTML=old;
-  }
 }
 
 function editRecord(id) {
@@ -2588,7 +2406,7 @@ function renderAnalysis(type) {
     
     document.getElementById('riskStats').innerHTML = 
       '<div class="stat-card"><div class="stat-icon blue"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/></svg></div><div class="stat-info"><h3>' + riskEntries.length + '</h3><p>风险等级数</p></div></div>' +
-      '<div class="stat-card"><div class="stat-icon red"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg></div><div class="stat-info"><h3>' + highRisk.length + '</h3><p>高风险记录</p></div></div>';
+      '<div class="stat-card"><div class="stat-icon red"></div><div class="stat-info"><h3>' + highRisk.length + '</h3><p>高风险记录</p></div></div>';
     
     renderPieChart('chartRiskPie', riskEntries.map(e => e[0]), riskEntries.map(e => e[1]), riskEntries.map(e => getRiskColor(e[0])));
     
