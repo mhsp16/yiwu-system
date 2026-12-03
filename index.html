@@ -367,7 +367,7 @@ tr.today-row td:first-child{font-weight:600}
 </div>
 <div class="charts-grid">
 <div class="card"><div class="card-header"><span class="card-title"><i><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.21 15.89A10 10 0 118 2.83M22 12A10 10 0 0012 2v10z"/></svg></i>异物类型分布</span></div><div class="chart-container"><canvas id="chartTypePie"></canvas></div></div>
-<div class="card"><div class="card-header"><span class="card-title"><i><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 6l-9.5 9.5-5-5L1 18M17 6h6v6"/></svg></i>月度趋势<span style="font-weight:500;color:var(--text3);font-size:11px;margin-left:6px">按全年12个月，不随单月筛选变化</span></span></div><div class="chart-container"><canvas id="chartMonthTrend"></canvas></div></div>
+<div class="card"><div class="card-header"><span class="card-title"><i><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 6l-9.5 9.5-5-5L1 18M17 6h6v6"/></svg></i>月度趋势</span></div><div class="chart-container"><canvas id="chartMonthTrend"></canvas></div></div>
 <div class="card"><div class="card-header"><span class="card-title"><i><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20V8l-6 4V8l-6 4V4H2z"/></svg></i>车间分布</span></div><div class="chart-container"><canvas id="chartWorkshop"></canvas></div></div>
 <div class="card"><div class="card-header"><span class="card-title"><i><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM12 8v4M12 16h.01"/></svg></i>风险等级分布</span></div><div class="chart-container"><canvas id="chartRisk"></canvas></div></div>
 </div>
@@ -377,7 +377,7 @@ tr.today-row td:first-child{font-weight:600}
 
 <!-- Entry -->
 <div class="page" id="page-entry">
-<div class="card"><div class="card-header"><span class="card-title"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> 异物发现登记<span class="entry-progress" id="entryProgress"></span></span><span class="card-subtitle">下拉框支持输入名称或拼音首字母（如 whz=威化纸）快速搜索</span></div>
+<div class="card"><div class="card-header"><span class="card-title"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> 异物发现登记<span class="entry-progress" id="entryProgress"></span></span></div>
 <form id="entryForm" onsubmit="return saveRecord(event)"><input type="hidden" id="editId" value="">
 <div class="form-grid">
 <div class="form-group"><label class="form-label">产品名称 <span class="required">*</span></label><div id="c_productName"></div></div>
@@ -410,11 +410,11 @@ tr.today-row td:first-child{font-weight:600}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px">
 <div id="c_filterType"></div>
 <div id="c_filterWorkshop"></div>
-<select class="form-select" id="filterRisk" onchange="renderRecords()" style="padding:7px 10px;font-size:13px"><option value="">全部风险</option><option value="未评估">未评估</option><option value="低风险">低风险</option><option value="中风险">中风险</option><option value="高风险">高风险</option><option value="重大风险">重大风险</option></select>
-<select class="form-select" id="filterStatus" onchange="renderRecords()" style="padding:7px 10px;font-size:13px"><option value="">全部状态</option><option value="待处理">待处理</option><option value="已处理">已处理</option><option value="已关闭">已关闭</option></select>
+<select class="form-select" id="filterRisk" onchange="renderRecords()" style="padding:7px 10px;font-size:13px"><option value="">全部风险</option><option value="未评估" style="color:#94a3b8">未评估</option><option value="低风险" style="color:#22c55e">低风险</option><option value="中风险" style="color:#f59e0b">中风险</option><option value="高风险" style="color:#f97316">高风险</option><option value="重大风险" style="color:#ef4444">重大风险</option></select>
+<select class="form-select" id="filterStatus" onchange="renderRecords()" style="padding:7px 10px;font-size:13px"><option value="">全部状态</option><option value="待处理" style="color:#d97706">待处理</option><option value="已处理" style="color:#16a34a">已处理</option><option value="已关闭" style="color:#64748b">已关闭</option></select>
 </div>
 </div>
-<div id="batchActions" style="display:none;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:12px 16px;margin-bottom:16px"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px"><div style="font-size:14px;color:#1e40af"><span id="selectedCount">0</span> 条记录已选择（勾选跨页累计；表头全选=选中全部筛选结果）</div><div style="display:flex;gap:8px"><span style="font-size:12px;color:#1e40af">批量修改为：</span><select class="quick-select" onchange="if(this.value){batchQuickChange('riskLevel',this.value);this.value=''}"><option value="">风险等级…</option><option>未评估</option><option>低风险</option><option>中风险</option><option>高风险</option><option>重大风险</option></select><select class="quick-select" onchange="if(this.value){batchQuickChange('handleResult',this.value);this.value=''}"><option value="">处理状态…</option><option>待处理</option><option>已处理</option><option>已关闭</option></select><button class="btn btn-sm btn-outline" onclick="selectAll()">全部筛选结果全选</button><button class="btn btn-sm btn-outline" onclick="deselectAll()">取消全选</button><button class="btn btn-sm btn-danger" onclick="batchDelete()"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2M10 11v6M14 11v6"/></svg>批量删除</button></div></div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn btn-sm btn-outline" onclick="selectCurrentPage()">本页全选</button><button class="btn btn-sm btn-outline" onclick="selectAll()">全部筛选结果全选</button><button class="btn btn-sm btn-outline" onclick="deselectAll()">清空勾选</button><span style="font-size:11px;color:var(--text2)">· 勾选跨页累计保留，翻页不丢失</span></div><div class="table-wrapper"><table id="recordsTable"><thead><tr><th style="width:36px"><input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll()" style="cursor:pointer"></th><th>序号</th><th>产品名称</th><th>批号</th><th>车间</th><th>工序</th><th>发现时间</th><th>异物类型</th><th>发现人</th><th>风险等级</th><th>处理状态</th><th>责任人</th><th>异物描述</th><th>操作</th></tr></thead><tbody></tbody></table></div>
+<div id="batchActions" style="display:none;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:12px 16px;margin-bottom:16px"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px"><div style="font-size:14px;color:#1e40af"><span id="selectedCount">0</span> 条记录已选择（勾选跨页累计；表头全选=选中全部筛选结果）</div><div style="display:flex;gap:8px"><span style="font-size:12px;color:#1e40af">批量修改为：</span><select class="quick-select" onchange="if(this.value){batchQuickChange('riskLevel',this.value);this.value=''}"><option value="">风险等级…</option><option style="color:#94a3b8">未评估</option><option style="color:#22c55e">低风险</option><option style="color:#f59e0b">中风险</option><option style="color:#f97316">高风险</option><option style="color:#ef4444">重大风险</option></select><select class="quick-select" onchange="if(this.value){batchQuickChange('handleResult',this.value);this.value=''}"><option value="">处理状态…</option><option style="color:#d97706">待处理</option><option style="color:#16a34a">已处理</option><option style="color:#64748b">已关闭</option></select><button class="btn btn-sm btn-outline" onclick="selectAll()">全部筛选结果全选</button><button class="btn btn-sm btn-outline" onclick="deselectAll()">取消全选</button><button class="btn btn-sm btn-danger" onclick="batchDelete()"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2M10 11v6M14 11v6"/></svg>批量删除</button></div></div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn btn-sm btn-outline" onclick="selectCurrentPage()">本页全选</button><button class="btn btn-sm btn-outline" onclick="selectAll()">全部筛选结果全选</button><button class="btn btn-sm btn-outline" onclick="deselectAll()">清空勾选</button></div><div class="table-wrapper"><table id="recordsTable"><thead><tr><th style="width:36px"><input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll()" style="cursor:pointer"></th><th>序号</th><th>产品名称</th><th>批号</th><th>车间</th><th>工序</th><th>发现时间</th><th>异物类型</th><th>发现人</th><th>风险等级</th><th>处理状态</th><th>责任人</th><th>异物描述</th><th>操作</th></tr></thead><tbody></tbody></table></div>
 <div class="pagination" id="recordsPagination"></div>
 <div style="text-align:right;margin-top:8px;font-size:11px;color:var(--text2)" id="recordsCount"></div>
 </div></div>
@@ -502,8 +502,8 @@ tr.today-row td:first-child{font-weight:600}
 <div class="page" id="page-analysis-time">
 <div class="card filter-sticky" style="margin-bottom:16px;padding:12px 16px"><div style="display:flex;align-items:center;gap:12px;flex-wrap:nowrap;overflow-x:auto"><span style="font-size:12px;font-weight:600;color:var(--text2);white-space:nowrap"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg> 时间筛选：</span><select class="form-select" id="filterYearTime" onchange="onAnalysisFilterChange('time')" style="min-width:90px;padding:6px 10px;font-size:13px"></select><select class="form-select" id="filterMonthTime" onchange="onAnalysisFilterChange('time')" style="min-width:90px;padding:6px 10px;font-size:13px"><option value="">全部月份</option></select><span id="filterMonthTimeHint" class="range-chip"></span></div></div>
 <div class="stats-grid" id="timeStats"></div>
-<div class="charts-grid"><div class="card" style="grid-column:1/-1"><div class="card-header"><span class="card-title">月度发现趋势<span style="font-weight:500;color:var(--text3);font-size:11px;margin-left:6px">按全年12个月，不随单月筛选变化</span></span></div><div class="chart-container"><canvas id="chartTimeLine"></canvas></div></div></div>
-<div class="charts-grid"><div class="card"><div class="card-header"><span class="card-title">季度统计</span></div><div class="chart-container"><canvas id="chartTimeQuarter"></canvas></div></div><div class="card"><div class="card-header"><span class="card-title">年度发现趋势<span style="font-weight:500;color:var(--text3);font-size:11px;margin-left:6px">近三年（有记录最新年+前两年）</span></span></div><div class="chart-container"><canvas id="chartTimeYoY"></canvas></div></div></div>
+<div class="charts-grid"><div class="card" style="grid-column:1/-1"><div class="card-header"><span class="card-title">月度发现趋势</span></div><div class="chart-container"><canvas id="chartTimeLine"></canvas></div></div></div>
+<div class="charts-grid"><div class="card"><div class="card-header"><span class="card-title">季度统计</span></div><div class="chart-container"><canvas id="chartTimeQuarter"></canvas></div></div><div class="card"><div class="card-header"><span class="card-title">年度发现趋势</span></div><div class="chart-container"><canvas id="chartTimeYoY"></canvas></div></div></div>
 
 <div class="card"><div class="card-header"><span class="card-title">月度明细表</span></div><div class="table-wrapper"><table id="timeMonthTable"></table></div></div>
 <div class="card"><div class="card-header"><span class="card-title"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg> 周统计（周五至次周四）</span></div><div class="table-wrapper"><table id="weekDetailTable"></table></div></div>
@@ -917,6 +917,10 @@ let filterMonth = '';
 // ===== 颜色一致性映射 =====
 const TYPE_PALETTE = ['#6366f1','#0ea5e9','#14b8a6','#22c55e','#f59e0b','#f97316','#ef4444','#8b5cf6','#ec4899','#06b6d4','#84cc16','#3b82f6'];
 const RISK_COLORS = { '低风险':'#22c55e', '中风险':'#f59e0b', '高风险':'#f97316', '重大风险':'#ef4444', '未评估':'#94a3b8' };
+// 固定枚举：与后端/看板/录入完全一致，不随配置变动（借鉴 Jira 优先级、Linear 状态设计）
+const RISK_OPTIONS = ['未评估','低风险','中风险','高风险','重大风险'];
+const STATUS_OPTIONS = ['待处理','已处理','已关闭'];
+function statusColor(st){ return st === '待处理' ? '#d97706' : (st === '已处理' ? '#16a34a' : '#64748b'); }
 function hashColor(str) {
   let h = 0; const s = String(str == null ? '' : str);
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
@@ -2310,7 +2314,7 @@ function getFilteredRecords() {
     if (riskFilter && r.riskLevel !== riskFilter) return false;
     if (statusFilter && r.handleResult !== statusFilter) return false;
     return true;
-  }).sort((a, b) => String(b.discoverTime||'').localeCompare(String(a.discoverTime||'')));
+  }).sort((a, b) => { const c = String(b.discoverTime||'').localeCompare(String(a.discoverTime||'')); if (c !== 0) return c; return String(a.id||'').localeCompare(String(b.id||''), undefined, { numeric: true }); });
 }
 
 function renderRecords() {
@@ -3424,15 +3428,13 @@ function confirmDeleteRecord(id) {
 
 function quickRiskSelect(r) {
   const cur = (r.riskLevel && RISK_COLORS[r.riskLevel]) ? r.riskLevel : '未评估';
-  const opts = ['未评估', '低风险', '中风险', '高风险', '重大风险'];
   const c = getRiskColor(cur);
-  return '<select class="quick-select" data-rid="' + esc(String(r.id)) + '" data-field="riskLevel" onchange="onQuickField(this)" style="border-color:' + c + ';color:' + c + ';font-weight:600">' + opts.map(o => '<option value="' + o + '"' + (o === cur ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>';
+  return '<select class="quick-select" data-rid="' + esc(String(r.id)) + '" data-field="riskLevel" onchange="onQuickField(this)" style="border-color:' + c + ';color:' + c + ';font-weight:600">' + RISK_OPTIONS.map(o => '<option value="' + o + '" style="color:' + getRiskColor(o) + '"' + (o === cur ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>';
 }
 function quickStatusSelect(r) {
-  const cur = r.handleResult || '待处理';
-  const opts = ['待处理', '已处理', '已关闭'];
-  const c = cur === '待处理' ? '#d97706' : (cur === '已处理' ? '#16a34a' : '#64748b');
-  return '<select class="quick-select" data-rid="' + esc(String(r.id)) + '" data-field="handleResult" onchange="onQuickField(this)" style="border-color:' + c + ';color:' + c + ';font-weight:600">' + opts.map(o => '<option value="' + o + '"' + (o === cur ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>';
+  const cur = STATUS_OPTIONS.includes(r.handleResult) ? r.handleResult : '待处理';
+  const c = statusColor(cur);
+  return '<select class="quick-select" data-rid="' + esc(String(r.id)) + '" data-field="handleResult" onchange="onQuickField(this)" style="border-color:' + c + ';color:' + c + ';font-weight:600">' + STATUS_OPTIONS.map(o => '<option value="' + o + '" style="color:' + statusColor(o) + '"' + (o === cur ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>';
 }
 async function onQuickField(sel) {
   await applyQuickField(sel.dataset.rid, sel.dataset.field, sel.value);
@@ -3444,13 +3446,19 @@ async function applyQuickField(id, field, value) {
   if (r.client_id == null) r.client_id = r.id;
   try {
     await saveRecordToDB(r);
-    await loadData(true);
+    updateDataCacheRecord(r);
     toast('已更新' + (field === 'riskLevel' ? '风险等级' : '处理状态'));
   } catch (e) {
     toast('更新失败: ' + e.message, 'error');
-    await loadData(true);
+    await loadData(true, true);
   }
   renderRecords();
+}
+function updateDataCacheRecord(r) {
+  if (!_dataCache) return;
+  const idx = _dataCache.records.findIndex(x => String(x.id) === String(r.id));
+  const snap = JSON.parse(JSON.stringify(r));
+  if (idx >= 0) _dataCache.records[idx] = snap; else _dataCache.records.push(snap);
 }
 async function batchQuickChange(field, value) {
   window.selectedIds = window.selectedIds || new Set();
@@ -3462,10 +3470,9 @@ async function batchQuickChange(field, value) {
     if (!r) continue;
     r[field] = value;
     if (r.client_id == null) r.client_id = r.id;
-    try { await saveRecordToDB(r); ok++; } catch (e) { fail++; }
+    try { await saveRecordToDB(r); updateDataCacheRecord(r); ok++; } catch (e) { fail++; }
   }
-  await loadData(true);
-  populateMonthFilters();
+  if (ok > 0) populateMonthFilters();
   toast('批量修改完成：成功 ' + ok + ' 条' + (fail ? '，失败 ' + fail + ' 条' : ''), fail ? 'error' : 'success');
   renderRecords();
 }
